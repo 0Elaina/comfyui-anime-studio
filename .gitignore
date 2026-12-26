@@ -1,0 +1,29 @@
+# 本机与多账号私有配置（切系统/切账号时各维护一份，绝不入库）
+LOCAL.md
+*.local.md
+.env
+*.env
+*secret*
+*token*
+
+# 个人参考截图素材（避免误推公开仓库）
+style_refs/
+
+# 大体积权重与生成产物
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+output/
+input/
+tmp/
+_*.json
+
+# 系统与 Python/Jupyter 缓存
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
