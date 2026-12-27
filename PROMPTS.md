@@ -11,6 +11,7 @@
 | **Krea 2 Turbo Int8**（主力） | `workflows/krea2_int8_f4_2stage.json` | 一采 `10步 euler/simple` → `bicubic 1.75×` → 二采 `start_at_step=8/12 euler/simple` → `VAEDecodeTiled 512/64` | **`CFG 1.0` 正向禁写 `no xxx`**；`euler` 比 `er_sde` 更干净丝滑 |
 | **MOSS-Image SFT BF16**（海报） | `image_moss_image_t2i.json` | `25 steps · CFG 2.5 · er_sde + simple · SLG=False` | `2.0 MP`（16 倍数），负向留官方默认 |
 | **Qwen 2.1 Turbo Edit BF16**（编辑） | `image_qwen_image_2_1_turbo_image_edit.json` | 模板默认（`euler · CFG 1.0`） | 用 `<image1>` `<image2>` 指代图；三视图开 `custom_size` 设 `16:9 / 2.0 MP` |
+| **4K 成品超分**（后处理） | `anime_upscale_4k.json` | `LoadImage` → `RealESRGAN_x4plus_anime_6B.pth` → `ImageScale (lanczos, 3840×2160)` → `SaveImage` | 抽卡满意后再单跑，T4/L4 几秒～十几秒完成，先 4× 再缩回 4K 更锐利 |
 
 ---
 
@@ -18,12 +19,12 @@
 
 | LoRA 组合 | 推荐权重 / 触发词 | 实测画风评价 |
 | :--- | :--- | :--- |
-| **`Lumen v1.0`** | `0.75～0.85`（无触发词） | **当前综合第一名**：开箱即用，现代二次元脸型/发丝/衣料与电影光影最稳 |
-| **`AURORAL-1.1` + `Krea2Rella`**（待测） | `AURORAL 1.0～1.15`（**`clip=0`**）+ `Rella 0.40` | `ai-image-studio` 公开成名配方（暖金逆光柔晕 + 冷白通透发丝） |
-| **`Krea_2_in_real` + `masterpieces-v51`**（待测） | `0.75` + `0.45`（`masterpiece, very aesthetic, Kani2reR`） | 二次元角色融真实光影，最接近 `Lumen` 路数 |
+| **`Lumen v1.0`** | `0.75～0.85`（无触发词） | **实测通过**：开箱即用，现代二次元脸型/发丝/衣料与电影光影稳 |
+| **`AURORAL-1.1` + `Krea2Rella`** | `AURORAL 1.0～1.5`（**`clip=0`**）+ `Rella 0.40～0.50`（建议 `clip=0`，无触发词） | **实测通过**（Kaggle T4 `2616×1472`）：暖金逆光柔晕 + 冷白通透发丝；提示词含 `cel shading` 偏纯二次元、`matte skin` 降油光 |
+| `Krea_2_in_real`（混叠 `masterpieces-v51` / 单核 `0.90`） | `0.75 + 0.45` 或单核 `0.90`（`Kani2reR`） | ❌ **未达预期**：人物本体（脸型/五官/灵气）与精致度偏平，易出现倒影穿帮/手部问题或平光模板感 |
 | `kazutake-hazano_k2_v1` + `masterpieces-v51` | `0.85` + `0.45`（`masterpiece, very aesthetic, 4x0style`） | **纯正 2D 日系**，偏手绘水彩轻小说风，精致度仍逊 `Lumen` |
 | `NIJISIS_krea2_V_2` + `masterpieces-v51` | `0.80` + `0.60`（`masterpiece, very aesthetic, NijiSIS`） | **画质极高但偏 2.5D 奇幻页游厚涂**，不适合纯 2D 日系二次元 |
-| `F4 六核`（`Lumen + tekito_midori + z3zz4 + coria + yoneyama + Neon`） | 总权重 `2.22` + `er_sde` | ❌ **过拟合发糙**：碎笔触/硬草线让画面显脏，不推荐日常照搬 |
+| `F4 六核`（`Lumen + tekito_midori + z3zz4 + coria + yoneyama + Neon`） | 总权重 `2.22` + `er_sde` | ❌ **过拟合发糙**：碎笔触/硬草线让画面显脏（单核官方参考：`yoneyama 0.4～0.8`、`z3zz4 0.6～0.9`、`coria 0.6～0.8`、`NeonCrystalArt 0.7～1.0`，叠加时建议 `clip=0`） |
 
 ---
 
@@ -31,7 +32,7 @@
 
 ### 1. Krea 2 · 电影感氛围壁纸（`16:9 / 1.20 MP → 2616×1472`，`Lumen` 或 `AURORAL+Rella`）
 ```text
-Wide cinematic anime illustration of a slender silver-haired girl seated beside the window of a vintage wooden train carriage during golden hour, reading an open hardcover book. Delicate fine lineart, soft translucent eyelashes, flowing pale hair with stray strands glowing in warm sunset sunlight. Outside the window, sunlit green hills blur softly with motion while her gentle reflection appears on the glass. Deep nostalgic shadows inside the carriage contrasted against luminous amber window light, rich painterly anime detail, calm poetic atmosphere, shallow depth of field.
+Wide cinematic anime illustration of a slender silver-haired girl seated beside the window of a vintage wooden train carriage during golden hour, reading an open hardcover book. Delicate fine lineart, soft translucent eyelashes, flowing pale hair with stray strands glowing in warm sunset sunlight. Outside the window, sunlit green hills blur softly with motion. Deep nostalgic shadows inside the carriage contrasted against luminous amber window light, rich painterly anime detail, calm poetic atmosphere, shallow depth of field.
 ```
 
 ### 2. Krea 2 · 纯正 2D 日系青春海街（`16:9 / 1.20 MP → 2616×1472`，`kazutake` 或 `Krea_2_in_real`）
@@ -57,3 +58,26 @@ Change the outfit of the anime girl in <image1> to the exact clothing design, co
 ```text
 Cinematic Japanese anime film keyframe of the exact same girl from <image1>, framed from the chest up beside a sunlit wooden window looking slightly upward with a startled conflicted expression and slightly parted lips. Strictly preserve her exact face, hair color, hairstyle, accessories, outfit, and modern anime lineart style from <image1>. Bright afternoon sunlight casting soft luminous shadows across her face and collarbone, shallow depth of field.
 ```
+
+---
+
+## 四、B 站核心参考库（已去追踪参数，源自实访抓页）
+
+| BV 号 | 标题 / UP 主 | 关键配方与工作流要点 |
+| :--- | :--- | :--- |
+| [BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/) | 【提示词分享】相比于krea2遥遥领先的moss提示词！ / 辞雪沐春 | **王炸接力流**：**`MOSS` 一采打布局 → `Krea 2` 细化收尾**；评论区提及魔搭 `krea2-战双-step00001000`、`krea2_sL(wo0upp)_000001000` |
+| [BV1ujUkzGEaG](https://www.bilibili.com/video/BV1ujUkzGEaG/) | 12G显存12步直出1080p！Krea 2 LoRA配方全公开 / 汐光与星汐 | `1920×1088` 原生直出、`12步 · CFG 1.0 · er_sde+simple`；**F4 六核**（`Lumen 0.70 + tekito 0.42 + z3zz4 0.38 + coria 0.28 + yoneyama 0.22 + Neon 0.22`）与 **F1 四核**（`Lumen 0.75 + tekito 0.40 + z3zz4 0.35 + Neon 0.28`）；**提示词要加通透光影元素**（彩绘玻璃/蕾丝薄纱/水晶折射/丁达尔逆光/水光） |
+| [BV1unC1zBEtd](https://www.bilibili.com/video/BV1unC1zBEtd/) | 【Krea 2】原来二次元还能这么画？ / 辞雪沐春 | **`Krea 2` 一次单采生成、无后期处理**，参考其长短提示词分段写法 |
+| [BV1ByUYzwEK9](https://www.bilibili.com/video/BV1ByUYzwEK9/) | 这哪是写词，分明是在写小说 / 辞雪沐春 | 作者评论确认**由 MOSS 生成**，适合小说级超长精细提示词 |
+| [BV1FLmZzNEhg](https://www.bilibili.com/video/BV1FLmZzNEhg/) | Krea2配方大合集来啦！！ / 库不空_ | 多套实测搭配（原图含元数据在视频简介夸克网盘）；冷门角色需挂角色 LoRA |
+| [BV1mMxY6TEnH](https://www.bilibili.com/video/BV1mMxY6TEnH/) | 【ComfyUI】Krea2二次元图片部署教程 / 等我去洗个澡 | `anime in real` / `NIJISIS` / `Kazutake` / `masterpiece` 四 LoRA 来源（简介与置顶评论） |
+| [BV1YXs26SEVd](https://www.bilibili.com/video/BV1YXs26SEVd/) | `[krea2_动态壁纸]WHITEFIELD ASCENT` / 鉴定网络热门幼刀 | `Krea 2` + `MiniMaxh3` 平面设计感壁纸（评论提及 `rella` + `min` 风格感） |
+
+---
+
+## 五、经核实的三引擎分工备忘
+
+- **`MOSS-Image SFT`**：语义顺从度强（[BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/)、[BV1ByUYzwEK9](https://www.bilibili.com/video/BV1ByUYzwEK9/)），适合复杂布局、文字海报与超长精细提示词。
+- **`Krea 2 Turbo`**：适合光影、画风质感与二阶段或原生 `1920×1088` 单采直出（[BV1ujUkzGEaG](https://www.bilibili.com/video/BV1ujUkzGEaG/)、[BV1unC1zBEtd](https://www.bilibili.com/video/BV1unC1zBEtd/)）；`CFG 1.0` 正向禁写 `no xxx` / `zero xxx`。
+- **接力思路**：**`MOSS` 一采打布局 → `Krea 2` 细化收尾**（[BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/)）；**`Qwen 2.1 Turbo Edit`** 负责三视图、保脸换装、关键帧与去背景。
+- **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。

@@ -13,3 +13,7 @@
   - `kazutake-hazano_k2_v1` + `masterpieces-v51`（`2616×1472`，`euler`）：纯 2D 日系海街氛围到位，但偏手绘水彩轻小说感，精致度仍逊 `Lumen`。
   - 白底全身初测：`Style Ref`（冷跑 `302s` 丢失光晕）、`BArtstyle V2`（热跑 `33s` 偏平）、裸 Krea 2 `2.25 MP`（热跑 `36.5s` 偏平）、裸 MOSS BF16（冷跑 `354s` 细节优于裸 Krea 2 但仍逊高精 LoRA）。
 - **多端 Git 化收尾**：新增 `.gitignore`、`LOCAL.example.md`、`LOCAL.md`（gitignored，隔离本机硬件与账号信息），精简重写 `AGENTS.md` / `PROMPTS.md` / `HISTORY.md`。
+- **Kaggle 双端分本跑通与新配方认可**：
+  - 将双端方案拆分为纯净双本：还原 [ComfyUI_Colab_Krea2_Anima.ipynb](ComfyUI_Colab_Krea2_Anima.ipynb)，新增 [ComfyUI_Kaggle_Anime_Studio.ipynb](ComfyUI_Kaggle_Anime_Studio.ipynb)（标准 Markdown 格、公开权重走 `hf_xet` 直拉 `/tmp` + `/kaggle/input/` 秒软链、Drive API v3 仅拉私有 LoRA/`workflows`/`input` 并每 20s 后台回传 `output/` 与 `workflows/`、T4 `sm_75` 自动跳过 `fp8_matrix_mult`）及一次性取凭证脚本 [scripts/kaggle_gdrive_oauth.py](scripts/kaggle_gdrive_oauth.py)。
+  - **Kaggle T4 实测闭环**：成功拉起 ComfyUI，**`AURORAL-1.1`（`1.15 / clip=0`）+ `Krea2Rella`（`0.40`）** 在 `2616×1472` 横版车厢壁纸上**实测通过认可**；搭建独立 4K 超分工作流（`RealESRGAN_x4plus_anime_6B` → `lanczos` `3840×2160`）。
+  - **`Krea_2_in_real` 实测收尾**：先后对比 `masterpieces-v51` 混叠版（原始与精装提示词）及作者推荐单核 `0.90`（去 `illustration`/质量词，配真实摄影景深语境），人物本体与精致度仍未达到预期，暂不列入主力，后续改从 B 站/社区调研更多纯二次元高精方案。
