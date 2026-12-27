@@ -9,6 +9,7 @@
 
 ## 协作约束
 - 能通过检索/查源码确认的技术事实，直接查证，不要反问用户。
+- **禁止凭推理硬造 ComfyUI 方案**：优先查证 Reddit / GitHub / Civitai / ComfyUI 官方模板等经社区长期验证的成熟方案，排除引流/卖课营销号。
 - 严禁向用户推荐付费/抢先体验（Early Access）模型（注意 Civitai 匿名 API 会隐藏抢先状态）。
 - 拒绝手搓脆弱黑盒工作流 JSON；优先官方模板与经源码校验的节点（如 `rgthree-comfy` `Power Lora Loader`）。
 - 实操按单一明确步骤推进，不一次倾倒多套冲突做法。
@@ -37,4 +38,4 @@
 3. **引擎三 · Qwen Image 2.1 Turbo Edit 满血底模版（10 图参考：三视图 / 换装 / 关键帧 / 去背景）**
    - 权重：`qwen_image_2.1_turbo_bf16` + `qwen3vl_8b_int8_convrot` + `qwen3.5_9b_pe_i2i` + `qwen_image_2.1_vae_bf16`。
 4. **共用超分**：`RealESRGAN_x4plus_anime_6B.pth`。
-5. **已明确淘汰**：SDXL（`Hassaku`/`WAI`）、`Anima`、`Krea2_MangaTint_HeartbeatPrelude`、`MiniMax-H3-Image`、`Krea 2 Raw` 52 步日常流。
+5. **已明确淘汰/否决**：SDXL（`Hassaku`/`WAI`）、`Anima`、`Krea2_MangaTint_HeartbeatPrelude`、`MiniMax-H3-Image`、`Krea 2 Raw` 52 步日常流、`qwen21_ref_to_krea2_refine` 跨引擎低重绘润色、`ComfyUI-Krea2Edit` + `krea2-identity-edit`、`Comfyui-K2-Editorial`。
