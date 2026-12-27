@@ -511,7 +511,7 @@
         },
         {
           "on": true,
-          "lora": "Lumen_Krea2_v1.0.safetensors",
+          "lora": "Krea2_Lumen.safetensors",
           "strength": 0.8,
           "strengthTwo": null
         },

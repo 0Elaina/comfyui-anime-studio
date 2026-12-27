@@ -19,7 +19,7 @@
 
 | LoRA 组合 | 推荐权重 / 触发词 | 实测画风评价 |
 | :--- | :--- | :--- |
-| **`Lumen v1.0`** | `0.75～0.85`（无触发词） | **实测通过**：开箱即用，现代二次元脸型/发丝/衣料与电影光影稳 |
+| **`Krea2_Lumen.safetensors`** | `0.80～0.95`（无触发词） | **实测通过**：开箱即用，**必须写清深阴影（deep shadows）+ 明确逆光/光源**才能出电影级光影；工作流默认名已从旧 `Lumen_Krea2_v1.0` 修正 |
 | **`AURORAL-1.1` + `Krea2Rella`** | `AURORAL 1.0～1.5`（**`clip=0`**）+ `Rella 0.40～0.50`（建议 `clip=0`，无触发词） | **实测通过**（Kaggle T4 `2616×1472`）：暖金逆光柔晕 + 冷白通透发丝；提示词含 `cel shading` 偏纯二次元、`matte skin` 降油光 |
 | `Krea_2_in_real`（混叠 `masterpieces-v51` / 单核 `0.90`） | `0.75 + 0.45` 或单核 `0.90`（`Kani2reR`） | ❌ **未达预期**：人物本体（脸型/五官/灵气）与精致度偏平，易出现倒影穿帮/手部问题或平光模板感 |
 | `kazutake-hazano_k2_v1` + `masterpieces-v51` | `0.85` + `0.45`（`masterpiece, very aesthetic, 4x0style`） | **纯正 2D 日系**，偏手绘水彩轻小说风，精致度仍逊 `Lumen` |
@@ -35,7 +35,7 @@
 Wide cinematic anime illustration of a slender silver-haired girl seated beside the window of a vintage wooden train carriage during golden hour, reading an open hardcover book. Delicate fine lineart, soft translucent eyelashes, flowing pale hair with stray strands glowing in warm sunset sunlight. Outside the window, sunlit green hills blur softly with motion. Deep nostalgic shadows inside the carriage contrasted against luminous amber window light, rich painterly anime detail, calm poetic atmosphere, shallow depth of field.
 ```
 
-### 2. Krea 2 · 纯正 2D 日系青春海街（`16:9 / 1.20 MP → 2616×1472`，`kazutake` 或 `Krea_2_in_real`）
+### 2. Krea 2 · 纯正 2D 日系青春海街（`16:9 / 1.20 MP → 2616×1472`，`kazutake`）
 ```text
 masterpiece, very aesthetic, 4x0style, wide 2D Japanese TV anime screenshot of a lively teenage girl with short chestnut-brown bob hair and a yellow hairclip standing beside a striped railway crossing barrier on a sunlit coastal town hill, turning toward the viewer with a bright natural smile as a crisp sea breeze lifts her hair and skirt. Clear amber-brown anime eyes with sharp dark upper eyelashes and bright white catchlights, delicate fine colored lineart, clean smooth cel-shaded anime coloring with cool sky-blue shadows. She wears a neat white short-sleeve sailor uniform with a navy collar and red scarf tie, holding the strap of a worn navy leather school bag over one shoulder. Behind her, a sleek green-and-cream coastal train passes along the tracks in front of sparkling turquoise ocean water, sunlit concrete rooftops, utility poles, and towering crisp cumulus clouds in a brilliant azure summer sky, clean airy modern Japanese animation aesthetic, subtle depth of field.
 ```
@@ -75,9 +75,13 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 ---
 
-## 五、经核实的三引擎分工备忘
+## 五、角色写法要点与下一步
 
-- **`MOSS-Image SFT`**：语义顺从度强（[BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/)、[BV1ByUYzwEK9](https://www.bilibili.com/video/BV1ByUYzwEK9/)），适合复杂布局、文字海报与超长精细提示词。
-- **`Krea 2 Turbo`**：适合光影、画风质感与二阶段或原生 `1920×1088` 单采直出（[BV1ujUkzGEaG](https://www.bilibili.com/video/BV1ujUkzGEaG/)、[BV1unC1zBEtd](https://www.bilibili.com/video/BV1unC1zBEtd/)）；`CFG 1.0` 正向禁写 `no xxx` / `zero xxx`。
-- **接力思路**：**`MOSS` 一采打布局 → `Krea 2` 细化收尾**（[BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/)）；**`Qwen 2.1 Turbo Edit`** 负责三视图、保脸换装、关键帧与去背景。
+- **角色写法**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（`Krea 2 Turbo` `CFG 1.0` 正向禁写 `no xxx`）。
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
+
+### 下一步
+1. 用 `Krea 2`（`Krea2_Lumen 0.85～0.90` 或 `AURORAL+Rella`）抽原创角色（OC），挑中满意图后固化 4 锚点角色卡。
+2. 用固定角色卡在 `Krea 2` 与 `MOSS → Krea 2`（`denoise 0.25～0.35`）里多场景迭代，满意成品走 [anime_upscale_4k.json](workflows/anime_upscale_4k.json)。
+3. 冷门 IP（如 `Purple Sister / Nepgear`）如需高还原二创，直接走 `Qwen 2.1 Turbo Edit` 吃官方参考图。
+4. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。
