@@ -5,6 +5,7 @@
 ## 文档维护铁律
 - 本文件只留**当前生效结论**，方案变更时**原地重写覆盖**，严禁“叠盒子”；过程记录放 `HISTORY.md`，配方与模板放 `PROMPTS.md`。
 - 严禁把 API Key / Token / 账号邮箱 / 个人本地路径写入任何受 Git 跟踪的文件。
+- **环境洁净**：临时脚本/中间产物一律放在项目根已忽略的 `tmp/`（数据素材放已忽略的 `datasets/`），不污染系统盘或其他目录；优先用 `uv` / `pnpm` 等隔离工具，禁止全局 `pip install`。
 - Git 提交信息统一使用中文。
 
 ## 协作约束
@@ -24,13 +25,14 @@
 ## 创作硬规则
 - **默认分辨率**：**一律默认 `2K` 档（`2.0～2.25 MP` 或二采 `1.2 MP × 1.75 ≈ 2616×1472 / 1600×2408`）**，确保 Krea 2 一采短边或二采后足够锐利；**禁止硬直出 4K**（满意成品另走 `anime_upscale_4k.json`：`RealESRGAN_x4plus_anime_6B` 4× → `lanczos` 缩回 `3840×2160`）。
 - **Turbo `CFG 1.0` 避坑**：**严禁在 Krea 2 Turbo 正向提示词里写 `no text / no watermark / no halo` 等否定词**（不认否定词，越写越反噬）。
-- **角色提示词规范**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（如发色/瞳色/发型/标志物）；冷门 IP 若需高还原二创直接走 `Qwen 2.1 Edit` 吃官方参考图。当前日常主线：**抽原创角色（OC）锁定可复用 4 锚点角色卡 → 多场景迭代 → 满意成品走通用 4K 超分**。
+- **角色提示词规范**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（如发色/瞳色/发型/标志物；**触发词含颜色词如 `purple sister` 时，未训 TE 会被 `Qwen3-VL-4B` 当字面色词染成深紫，必须写回发色/瞳色**）；冷门 IP 走 `Qwen 2.1 Edit` 或专项自训角色 LoRA。
 - **全流程**：二次元单图/壁纸/波普海报 + **角色立绘 → 透明底抠图 → 标准三视图 → 保脸换装 → 同角色视频关键帧**。
 
 ## 现役三引擎配置（全部免费公开）
 1. **引擎一 · Krea 2 Turbo Int8（`32～37s` 热跑 2K / 日常主力）**
-   - 成品工作流：`workflows/krea2_int8_f4_2stage.json`（扁平无子图，`Power Lora Loader` + **二阶段 `bicubic 1.75×` 精修**：`10 步 euler/simple` → `start_at_step=8/12` → `VAEDecodeTiled 512/64`）。
+   - 成品工作流：`workflows/krea2_int8_f4_2stage.json`（扁平无子图，`Power Lora Loader` + **二阶段 `bicubic 1.75×` 精修**：`10 步 euler/simple` → `start_at_step=8/12` → `VAEDecodeTiled 512/64`）。注：新版前端 `Power Lora Loader` 存在截断后排 LoRA bug（仅显示前 14 项），选角色/后排 LoRA 优先用 **`ComfyUI-lyw-MA-Loader`**。
    - 核心权重：`krea2_turbo_int8_convrot` + `qwen3vl_4b_fp8_scaled` + `qwen_image_vae`。
+   - **自训角色 LoRA**（复用手册见 [LORA_TRAINING.md](LORA_TRAINING.md)）：[Train_Krea2_PurpleSister_LoRA.ipynb](Train_Krea2_PurpleSister_LoRA.ipynb)（`musubi-tuner` × L4 `krea2_raw_int8_convrot` + `768` 桶 + `krea2_shift`）；成品 **`purple_sister_krea2_v2.safetensors`**（`v1` 1020 步 + 6 张眼部特写精修 368 步，`1.0` + `Lumen 0.65～0.75`，必显式写淡粉发/深蓝紫→冰蓝瞳；特写补 `⏻` 可走 `Qwen 2.1 Edit`）。
    - **LoRA 实测坐标**（详见 `PROMPTS.md`）：**`Krea2_Lumen.safetensors`**（`0.80～0.95`，**须配深阴影 + 明确光源逆光**，忌白亮平光）与 **`AURORAL-1.1`（`1.15 / clip=0`）+ `Krea2Rella`（`0.40`）** 已实测通过；`Krea_2_in_real`（混叠及单核 `0.90` 均测）人物本体精致度未达预期，暂不入主力；`kazutake-hazano` 偏纯 2D 手绘水彩感；`NIJISIS_krea2_V_2` 画质极高但偏 **2.5D 奇幻页游风**；`F4 六核`（总权重 `2.22` + `er_sde`）过拟合发糙。
    - *默认关闭备用*：`BArtstyle V2`（简洁平涂）、`krea2_style_reference`（仅在画白底全身时测过并丢失光晕，实际参考图用法尚未充分实测，体积仅 ~400 MB，按需开启）。
 2. **引擎二 · MOSS-Image SFT 满血版（高听话度 / 中英文波普海报，25 步、`CFG 2.5`、`SLG = False`）**

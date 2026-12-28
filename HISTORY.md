@@ -31,3 +31,11 @@
 - **香奈美（卡拉彼丘）实测与 LoRA 排查防坑**：
   - `MOSS → Krea 2` + 克制多核 LoRA（`Lumen + AURORAL + z3zz4 + Rella + NeonCrystalArt`，`euler/simple`、叠加核 `clip=0`）画自由穿搭雨夜咖啡窗，气氛、穿搭与粉白心形瞳孔均可出彩，但纯文字仍易将脸型拉成偏幼态/睡眼脸（重腮红/卧蚕/半睁眼词及过高 `AURORAL` 会加剧洗脸），且吊坠/耳坠非锚定特征；若要高还原原脸仍需参考图路线或角色 LoRA。
   - **错包避坑**：Hugging Face `mossloras/moss-image-lora-archive` 中的 `3090811_strinova-kanami-moss-卡拉彼丘-香奈美-雪夜风谣/3527949/moss_kanae_christmas.safetensors` 经查 `.safetensors` 文件头确认是错包（`moss-image-base/lora`，触发词 `kanae_christmas`，金发绿眸圣诞装，非香奈美）；Civitai 与魔搭暂无免费公开 `Krea 2 / MOSS` 版香奈美 LoRA（现有均为 `Illustrious / Noob / Anima`）。
+- **Purple Sister 自训 Krea 2 LoRA 首次全流程跑通验收**：
+  - **数据集（17 张 = 8 真图 + 9 扩图）**：Danbooru 实筛 6 官方 + 2 同人（`approved/`，裁净角落版权字）+ `Qwen 2.1 Turbo Edit` 3 参考图极简短指令扩图（关键发现：**禁硬描述瞳纹与写实光影**，否则掉恐怖谷；加 `slightly rounder face and shorter chin` 拉回少女比例），补齐 6 张无发饰日常换装（咖啡/雨夜/海边/天桥/图书馆纯侧脸/礼服）+ 夕阳装甲 + 三视图裁纯侧面/纯背影（`qwen_08/09`）；全英文自然语言标注解耦发饰、装甲、光影、画风，触发词 `purple sister` 与 `nepgear` 严格分离。
+  - **训练实测（[Train_Krea2_PurpleSister_LoRA.ipynb](Train_Krea2_PurpleSister_LoRA.ipynb)，Colab L4 + `musubi-tuner`）**：直拉无门禁 `krea2_raw_int8_convrot.safetensors` + `--convrot_int8` + `--timestep_sampling krea2_shift` + `dim=32/alpha=16`、`adamw8bit`、`lr=1e-4`。踩坑修复：`1024` 桶 L4 跑 `12.4 s/it`（`6h+`）→ 切 **`768` 桶 + `gradient_checkpointing`（关 checkpointing 差 80MB OOM）** 提速至 **`6.85 s/it`（`1020` 步 ≈ `1h57m`）**；修复训练本 Cell 7 多写一层 `ComfyUI/` 路径导致未进 `MyDrive/ComfyUI_Data/models/loras/`。
+  - **盲测验收与新坑**：
+    - 裸写 `purple sister` 不写发色/瞳色会被未训 TE（`Qwen3-VL-4B`）的字面 **`purple`** 染成深紫毛+紫瞳；补回淡粉发与蓝紫→冰蓝瞳描述后 **`000024/36/48/v1`** 四档均完美出图，零发饰/白甲串味。
+    - 决赛（霓虹高架桥经典甲 + 夕阳车厢叠 `Lumen 0.85`）：**`purple_sister_krea2_v1.safetensors`（1020 步）** 线条与发梢过渡最紧致稳健，选为冠军；叠强 `Lumen 0.85` 时 `0.80` 角色权重易让瞳孔偏淡白紫，后续角色建议挂 **`1.0` + `Lumen 0.65～0.75`** 并显式写深蓝紫上虹膜。
+    - **前端坑**：新版 `ComfyUI_frontend` 下 `Power Lora Loader` 的 `LiteGraph.ContextMenu` 固定截断在第 14 项（吞掉后排 10 个 LoRA，含 `purple_sister` / `tekito` / `yoneyama` / `z3zz4`），后端 API 24 个全在；改用 `ComfyUI-lyw-MA-Loader` 可完整显示并运行（默认隐藏 CLIP 列，需在节点 `设置` 中开启）。
+  - **v2 眼部特写精修毕业定版**：在 `v1` 权重上通过 `--network_weights` 追加 6 张 `768` 桶大头眼部特写（3 官方 + 2 无发饰 Qwen + 1 夕阳 Qwen，共 23 图，`lr=5e-5` 短训 368 步）产出 **`purple_sister_krea2_v2.safetensors`**。实测无画风咖啡窗零发饰/白甲串味、夕阳车厢（`1.0 + Lumen 0.65`）眼神明显更通透干净；`⏻` 顶部 1px 白竖杠在强逆光柔光下仍易融于高光，定版收工（超近景特写按需用 `Qwen 2.1 Edit` 补眼珠）。

@@ -6,8 +6,9 @@ LOCAL.md
 *secret*
 *token*
 
-# 个人参考截图素材（避免误推公开仓库）
+# 个人参考截图与 LoRA 训练数据集素材（避免误推公开仓库）
 style_refs/
+datasets/
 
 # 大体积权重与生成产物
 *.safetensors

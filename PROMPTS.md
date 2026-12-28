@@ -87,13 +87,22 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 ---
 
-## 六、角色写法要点与下一步
+## 六、角色写法要点与自训角色 LoRA 配方
 
 - **角色写法**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（`Krea 2 Turbo` `CFG 1.0` 正向禁写 `no xxx`）。
+- **颜色词触发坑（实测！）**：未训练 Text Encoder（`Qwen3-VL-4B`）的角色 LoRA，**只要触发词本身带颜色词（例如 `purple sister` 里的 `purple`），裸写触发词会被基础模型当成字面颜色指令直接染成深紫发/紫瞳**——**必须把真实发色与瞳色写回正向词**。
+- **角色 LoRA 权重建议**：`dim=32 / alpha=16` 训练出的 LoRA 等效缩放为 `0.5×`，验证无过拟合后**单跑 `0.85～1.0`、叠强画风时建议角色挂 `1.0` 并略降 `Lumen`（`0.65～0.75`）**；逆光强光影场景把瞳色写实成 `dark deep blue-violet upper irises fading to bright ice cyan with glowing power-symbol pupils`，防止强柔光把眼珠洗成淡白紫。
+- **已定版自训角色：`purple_sister_krea2_v2.safetensors`**（`v1` 1020 步 + 6 张高清眼部特写短训 368 步，`447.6 MB`，23 图去画风/去发饰/可换装，发饰不当角色锚点；零串味、眼神比 `v1` 更通透）
+  - 换装/无发饰核心词（不提发饰和装甲即可干净换装）：
+    ```text
+    purple sister, long pale pastel pink hair fading to soft lavender at the tips, large luminous eyes with deep dark blue-violet upper irises fading to bright ice cyan at the bottom and glowing power-symbol pupils, ...
+    ```
+  - 需要经典白紫装甲时额外显式补：`circular white-lavender-and-black mechanical hair ornament with a glowing cyan core on the left side of her head, high-collar sleeveless white-and-lavender mini-dress processor unit with chest keyhole cutout, detached white sleeves and white gloves, floating angular hip thruster pods, white thigh-high stockings with grey garter straps, pointed lavender-tipped high-heel boots`
+  - **细纹取舍**：叠 `Lumen` 强逆光柔光时，`⏻` 顶部 1px 白竖杠易被高光融化成发光圆环（属 8 步 Turbo + 柔光物理特性）；极少数超近景特写需刀刻 `⏻` 时，把成品丢进 `Qwen 2.1 Edit` 10 秒补眼珠即可。
+  - **节点选择**：新版前端 `Power Lora Loader` 下拉菜单截断只显示前 14 项，选 `purple_sister` 等后排 LoRA 请用 **`ComfyUI-lyw-MA-Loader`**（`设置 → 布局设置` 可显示独立 CLIP 列；角色 LoRA 无 TE 权重，CLIP 滑条对其无影响）。
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
 
 ### 下一步
-1. 用 `Krea 2`（`Krea2_Lumen 0.85～0.90` 或 `AURORAL+Rella`）抽原创角色（OC），挑中满意图后固化 4 锚点角色卡。
-2. 用固定角色卡在 `Krea 2` 与 `MOSS → Krea 2`（`denoise 0.25～0.35`）里多场景迭代，满意成品走 [anime_upscale_4k.json](workflows/anime_upscale_4k.json)。
-3. 冷门 IP（如 `Purple Sister / Nepgear`）如需高还原二创，直接走 `Qwen 2.1 Turbo Edit` 吃官方参考图。
-4. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。
+1. 清理云盘 `MyDrive/ComfyUI_Data/models/loras/` 中旧中间档（仅留 **`purple_sister_krea2_v2.safetensors`**，删掉 `v1*` 与 `v2-0000*` 可省 ~3 GB）。
+2. 用 `purple_sister_krea2_v2.safetensors`（`1.0` + `Lumen 0.65～0.75` 或 `AURORAL+Rella`）多场景出图，满意成品走 [anime_upscale_4k.json](workflows/anime_upscale_4k.json)。
+3. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。
