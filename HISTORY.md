@@ -23,3 +23,11 @@
     - `Comfyui-K2-Editorial` 仅输出 3 个 `STRING` 且无 `purple_sister`，已改回默认关闭；删除 `Train_Krea2_Character_LoRA.ipynb`；新增通用 [anime_upscale_4k.json](workflows/anime_upscale_4k.json)；完成双本 `--no-cache-dir`、目录缓存、Kaggle 空间预算与 Colab 穿透快捷方式修复。
     - 修正工作流默认 LoRA 名为 `Krea2_Lumen.safetensors`（须配深阴影 + 明确光源逆光）。
     - 纯文字硬凑 `Purple Sister / Nepgear` 易陷色板与气质跷跷板，日常主线改为抽可复用原创角色（OC），冷门 IP 高还原留给 `Qwen 2.1 Turbo Edit`。
+
+## 2026-12-28 — B 站 MOSS 接力原片实访沉淀与 Colab 切换
+- **环境切换**：Kaggle `GPU T4 x2` 排队 2000+，临时切回 Colab（L4 24GB，[ComfyUI_Colab_Krea2_Anima.ipynb](ComfyUI_Colab_Krea2_Anima.ipynb) 三引擎默认全开、Drive 秒软链）。
+- **提示词思路沉淀（去死规则、与具体 LoRA/流程解耦）**：登录后完整查看 `BV15FSGzvEth` 与 `BV1ByUYzwEK9` 的全部评论及 1080P 全屏提示词卡片，去掉具体数字比例/固定步数/词串模板后，将可长期复用的创作思路（空间与主次、人物与场景互动、光影关系、克制前景与文字层级、按通道特性灵活分工）写入 [PROMPTS.md](PROMPTS.md) 第四～五节。
+- **二次元跑偏复盘**：空洞浮夸词和过度做旧写实词都易把 `MOSS` 一采拉偏；按需配合二次元风格 LoRA 与清晰的少女气质/比例描述即可。
+- **香奈美（卡拉彼丘）实测与 LoRA 排查防坑**：
+  - `MOSS → Krea 2` + 克制多核 LoRA（`Lumen + AURORAL + z3zz4 + Rella + NeonCrystalArt`，`euler/simple`、叠加核 `clip=0`）画自由穿搭雨夜咖啡窗，气氛、穿搭与粉白心形瞳孔均可出彩，但纯文字仍易将脸型拉成偏幼态/睡眼脸（重腮红/卧蚕/半睁眼词及过高 `AURORAL` 会加剧洗脸），且吊坠/耳坠非锚定特征；若要高还原原脸仍需参考图路线或角色 LoRA。
+  - **错包避坑**：Hugging Face `mossloras/moss-image-lora-archive` 中的 `3090811_strinova-kanami-moss-卡拉彼丘-香奈美-雪夜风谣/3527949/moss_kanae_christmas.safetensors` 经查 `.safetensors` 文件头确认是错包（`moss-image-base/lora`，触发词 `kanae_christmas`，金发绿眸圣诞装，非香奈美）；Civitai 与魔搭暂无免费公开 `Krea 2 / MOSS` 版香奈美 LoRA（现有均为 `Illustrious / Noob / Anima`）。

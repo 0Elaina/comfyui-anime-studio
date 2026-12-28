@@ -61,21 +61,33 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 ---
 
-## 四、B 站核心参考库（已去追踪参数，源自实访抓页）
+## 四、提示词与接力创作思路（不绑死模型 / LoRA / 写法）
+
+> **前提**：模型、接力顺序、LoRA、提示词结构各自独立，按当次想要的画面随时调整，不套固定模板。
+
+- **空间与主次**：先想清楚画面的视觉重心在哪、留白留给谁；复杂构图可以靠分区描述或坐标约束帮模型稳住布局，日常构图直接描述景别、视角与前后层次即可。
+- **人物融进场景**：与其写“站着看镜头摆拍”，不如让人物和环境、道具产生自然互动，动作与周边动态彼此呼应；想要二次元少女感，把年龄感、比例气质与自然神态写实落，少堆空洞浮夸的形容词或过度做旧的写实材质词。
+- **光影靠关系立起来**：比起叠“电影感/绝美光影”，更有效的是交代清楚光从哪来、暗部往哪沉、画面里最亮的点落在哪里，画面会自己长出立体感和空气感。
+- **文字与前景克制**：加排版字时，把文字当成独立图层放进留白区，明确它与人物谁前谁后；前景遮挡点到为止，别抢主体也别堵死画面边界。
+- **按通道特性分工**：不同模型和采样阶段的脾气不同——有的擅长老老实实执行构图与文字，有的擅长拉高氛围与二次元美学；接力顺序谁先谁后、用长文还是 Tag、要不要挂二次元 LoRA、负向是否生效（如 `CFG 1.0` Turbo 模型正向不写否定词），都按当次目标灵活搭配。
+
+---
+
+## 五、B 站核心参考库（已去追踪参数，源自实访抓页）
 
 | BV 号 | 标题 / UP 主 | 关键配方与工作流要点 |
 | :--- | :--- | :--- |
-| [BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/) | 【提示词分享】相比于krea2遥遥领先的moss提示词！ / 辞雪沐春 | **王炸接力流**：**`MOSS` 一采打布局 → `Krea 2` 细化收尾**；评论区提及魔搭 `krea2-战双-step00001000`、`krea2_sL(wo0upp)_000001000` |
+| [BV15FSGzvEth](https://www.bilibili.com/video/BV15FSGzvEth/) | 【提示词分享】相比于krea2遥遥领先的moss提示词！ / 辞雪沐春 | **双向接力与分区布局思路**：展示过 `Krea 2 → MOSS` 与 `MOSS → Krea 2` 两种方向；用分区坐标约束稳住背景、人物与排版字，光影强调主光方向与明暗层次 |
 | [BV1ujUkzGEaG](https://www.bilibili.com/video/BV1ujUkzGEaG/) | 12G显存12步直出1080p！Krea 2 LoRA配方全公开 / 汐光与星汐 | `1920×1088` 原生直出、`12步 · CFG 1.0 · er_sde+simple`；**F4 六核**（`Lumen 0.70 + tekito 0.42 + z3zz4 0.38 + coria 0.28 + yoneyama 0.22 + Neon 0.22`）与 **F1 四核**（`Lumen 0.75 + tekito 0.40 + z3zz4 0.35 + Neon 0.28`）；**提示词要加通透光影元素**（彩绘玻璃/蕾丝薄纱/水晶折射/丁达尔逆光/水光） |
 | [BV1unC1zBEtd](https://www.bilibili.com/video/BV1unC1zBEtd/) | 【Krea 2】原来二次元还能这么画？ / 辞雪沐春 | **`Krea 2` 一次单采生成、无后期处理**，参考其长短提示词分段写法 |
-| [BV1ByUYzwEK9](https://www.bilibili.com/video/BV1ByUYzwEK9/) | 这哪是写词，分明是在写小说 / 辞雪沐春 | 作者评论确认**由 MOSS 生成**，适合小说级超长精细提示词 |
+| [BV1ByUYzwEK9](https://www.bilibili.com/video/BV1ByUYzwEK9/) | 这哪是写词，分明是在写小说 / 辞雪沐春 | **分层构图与互动思路**：从场景生发自然动作与中景动态，克制前景遮挡，把独立文字层放在人物后方拉开层次（注：评论称由 MOSS 跑出，片内参数卡片标注 Krea 2） |
 | [BV1FLmZzNEhg](https://www.bilibili.com/video/BV1FLmZzNEhg/) | Krea2配方大合集来啦！！ / 库不空_ | 多套实测搭配（原图含元数据在视频简介夸克网盘）；冷门角色需挂角色 LoRA |
 | [BV1mMxY6TEnH](https://www.bilibili.com/video/BV1mMxY6TEnH/) | 【ComfyUI】Krea2二次元图片部署教程 / 等我去洗个澡 | `anime in real` / `NIJISIS` / `Kazutake` / `masterpiece` 四 LoRA 来源（简介与置顶评论） |
 | [BV1YXs26SEVd](https://www.bilibili.com/video/BV1YXs26SEVd/) | `[krea2_动态壁纸]WHITEFIELD ASCENT` / 鉴定网络热门幼刀 | `Krea 2` + `MiniMaxh3` 平面设计感壁纸（评论提及 `rella` + `min` 风格感） |
 
 ---
 
-## 五、角色写法要点与下一步
+## 六、角色写法要点与下一步
 
 - **角色写法**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（`Krea 2 Turbo` `CFG 1.0` 正向禁写 `no xxx`）。
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
