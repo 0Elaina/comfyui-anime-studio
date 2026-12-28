@@ -21,6 +21,7 @@
 | :--- | :--- | :--- |
 | **`Krea2_Lumen.safetensors`** | `0.80～0.95`（无触发词） | **实测通过**：开箱即用，**必须写清深阴影（deep shadows）+ 明确逆光/光源**才能出电影级光影；工作流默认名已从旧 `Lumen_Krea2_v1.0` 修正 |
 | **`AURORAL-1.1` + `Krea2Rella`** | `AURORAL 1.0～1.5`（**`clip=0`**）+ `Rella 0.40～0.50`（建议 `clip=0`，无触发词） | **实测通过**（Kaggle T4 `2616×1472`）：暖金逆光柔晕 + 冷白通透发丝；提示词含 `cel shading` 偏纯二次元、`matte skin` 降油光 |
+| **`克制五核`（`Lumen + AURORAL + z3zz4 + Rella + Neon`）** | `Lumen 0.55 + AURORAL 0.45 + z3zz4 0.30 + Rella 0.25 + Neon 0.25`（叠加核全 **`clip=0`**，`euler/simple`） | **实测封神**（`2616×1472`，叠 `purple_sister_krea2_v2 1.00`）：比 F4 六核更干净通透、不发糙，光影斑驳、织物发丝与空气感极强 |
 | `Krea_2_in_real`（混叠 `masterpieces-v51` / 单核 `0.90`） | `0.75 + 0.45` 或单核 `0.90`（`Kani2reR`） | ❌ **未达预期**：人物本体（脸型/五官/灵气）与精致度偏平，易出现倒影穿帮/手部问题或平光模板感 |
 | `kazutake-hazano_k2_v1` + `masterpieces-v51` | `0.85` + `0.45`（`masterpiece, very aesthetic, 4x0style`） | **纯正 2D 日系**，偏手绘水彩轻小说风，精致度仍逊 `Lumen` |
 | `NIJISIS_krea2_V_2` + `masterpieces-v51` | `0.80` + `0.60`（`masterpiece, very aesthetic, NijiSIS`） | **画质极高但偏 2.5D 奇幻页游厚涂**，不适合纯 2D 日系二次元 |
@@ -66,10 +67,13 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 > **前提**：模型、接力顺序、LoRA、提示词结构各自独立，按当次想要的画面随时调整，不套固定模板。
 
 - **空间与主次**：先想清楚画面的视觉重心在哪、留白留给谁；复杂构图可以靠分区描述或坐标约束帮模型稳住布局，日常构图直接描述景别、视角与前后层次即可。
-- **人物融进场景**：与其写“站着看镜头摆拍”，不如让人物和环境、道具产生自然互动，动作与周边动态彼此呼应；想要二次元少女感，把年龄感、比例气质与自然神态写实落，少堆空洞浮夸的形容词或过度做旧的写实材质词。
-- **光影靠关系立起来**：比起叠“电影感/绝美光影”，更有效的是交代清楚光从哪来、暗部往哪沉、画面里最亮的点落在哪里，画面会自己长出立体感和空气感。
-- **文字与前景克制**：加排版字时，把文字当成独立图层放进留白区，明确它与人物谁前谁后；前景遮挡点到为止，别抢主体也别堵死画面边界。
-- **按通道特性分工**：不同模型和采样阶段的脾气不同——有的擅长老老实实执行构图与文字，有的擅长拉高氛围与二次元美学；接力顺序谁先谁后、用长文还是 Tag、要不要挂二次元 LoRA、负向是否生效（如 `CFG 1.0` Turbo 模型正向不写否定词），都按当次目标灵活搭配。
+- **常识逻辑自检**：写完词先过一遍现实合理性——道具是否真会出现在该场景、人物支撑点与肢体落位是否自洽，避免出低级穿帮。
+- **人物融进场景（拒绝“背景+站桩摆拍”）**：动笔前先想清两件事——**① 镜头机位从哪拍 ② 此刻正在发生什么小故事**。让人物与周围物件、光影和环境产生真实的物理互动与动势，而非铺个漂亮背景让人站中间看镜头。
+- **头身比与身材防翻车（实测！）**：避免在未交代景别的情况下叠用幼态窄体与宽大松垮外套词，以免画成大头短肩；需要修长比例时点明景别与轻盈身形即可（启用负向的模型可辅助压制畸形头身比）。
+- **长提示词用对地方（不微操死规则）**：长文应用来描绘**情绪氛围、故事瞬间、动作与环境的呼吸互动、主光暗部、透光层次与情绪留白**，而不是锁死每一根碎发、每一颗扣子、画材材质和死板色值（微操越细越憋死模型与多核 LoRA 的灵气）。
+- **克制宏大与发光堆料（防强 AI 感）**：默认优先**克制、自然、有生活实感**的日常与中近景叙事，避免动辄堆砌悬浮光效、夸张尘埃光柱、宏大史诗背景等虚浮元素；史诗/奇幻宏大场面仅作为明确提出的特殊需求按需使用。
+- **画面协调优先（不设死禁令）**：无论偏手绘 2D 还是通透电影光影，关键是**人物与背景的光影、色温与空气感融为一体**，避免“动漫贴照片”的割裂感与低质油腻页游感。
+- **按通道特性分工**：不同模型和采样阶段的脾气不同——有的擅长老老实实执行构图与文字，有的擅长拉高氛围与二次元美学；接力顺序谁先谁后、长文还是短词、单核还是克制多核（叠加核 `CLIP=0`），都按当次目标灵活搭配。**挂自训角色 LoRA 时默认优先纯 `Krea 2` 二采直出**（脸最像、速度最快）；仅在超复杂分区布局或强文字排版时再开 `MOSS → Krea 2`。
 
 ---
 
@@ -90,16 +94,11 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 ## 六、角色写法要点与自训角色 LoRA 配方
 
 - **角色写法**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（`Krea 2 Turbo` `CFG 1.0` 正向禁写 `no xxx`）。
+- **造型按场景自由变化（不拘束）**：**发饰、头饰、配饰、服装乃至发型都按当次主题灵活适配**——可以戴原版、可以完全不戴、也可以更换样式、材质或重新设计发型；只要保住核心识别特征（淡粉→淡紫发色、深蓝紫→冰蓝瞳色与少女神态）就依然是她。
 - **颜色词触发坑（实测！）**：未训练 Text Encoder（`Qwen3-VL-4B`）的角色 LoRA，**只要触发词本身带颜色词（例如 `purple sister` 里的 `purple`），裸写触发词会被基础模型当成字面颜色指令直接染成深紫发/紫瞳**——**必须把真实发色与瞳色写回正向词**。
 - **角色 LoRA 权重建议**：`dim=32 / alpha=16` 训练出的 LoRA 等效缩放为 `0.5×`，验证无过拟合后**单跑 `0.85～1.0`、叠强画风时建议角色挂 `1.0` 并略降 `Lumen`（`0.65～0.75`）**；逆光强光影场景把瞳色写实成 `dark deep blue-violet upper irises fading to bright ice cyan with glowing power-symbol pupils`，防止强柔光把眼珠洗成淡白紫。
-- **已定版自训角色：`purple_sister_krea2_v2.safetensors`**（`v1` 1020 步 + 6 张高清眼部特写短训 368 步，`447.6 MB`，23 图去画风/去发饰/可换装，发饰不当角色锚点；零串味、眼神比 `v1` 更通透）
-  - 换装/无发饰核心词（不提发饰和装甲即可干净换装）：
-    ```text
-    purple sister, long pale pastel pink hair fading to soft lavender at the tips, large luminous eyes with deep dark blue-violet upper irises fading to bright ice cyan at the bottom and glowing power-symbol pupils, ...
-    ```
-  - 需要经典白紫装甲时额外显式补：`circular white-lavender-and-black mechanical hair ornament with a glowing cyan core on the left side of her head, high-collar sleeveless white-and-lavender mini-dress processor unit with chest keyhole cutout, detached white sleeves and white gloves, floating angular hip thruster pods, white thigh-high stockings with grey garter straps, pointed lavender-tipped high-heel boots`
-  - **细纹取舍**：叠 `Lumen` 强逆光柔光时，`⏻` 顶部 1px 白竖杠易被高光融化成发光圆环（属 8 步 Turbo + 柔光物理特性）；极少数超近景特写需刀刻 `⏻` 时，把成品丢进 `Qwen 2.1 Edit` 10 秒补眼珠即可。
-  - **节点选择**：新版前端 `Power Lora Loader` 下拉菜单截断只显示前 14 项，选 `purple_sister` 等后排 LoRA 请用 **`ComfyUI-lyw-MA-Loader`**（`设置 → 布局设置` 可显示独立 CLIP 列；角色 LoRA 无 TE 权重，CLIP 滑条对其无影响）。
+- **自训角色专属档案（按角色独立建档，避免混写）**：
+  - **[Purple Sister 档案](characters/purple_sister.md)**：`purple_sister_krea2_v2.safetensors`（`447.6 MB`）、官方匀称中丰身材分寸、可变造型原则、字面色词染紫坑、已实测五核/双核/单核权重与常用词块。
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
 
 ### 下一步

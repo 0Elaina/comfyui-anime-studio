@@ -9,6 +9,7 @@
 - Git 提交信息统一使用中文。
 
 ## 协作约束
+- **先查文档再干活**：写提示词/配 LoRA/改工作流前**必须先查阅 `PROMPTS.md`、`LORA_TRAINING.md`、`HISTORY.md`、`characters/` 专属档案及已收录的 B 站参考链接**，严禁丢开既定经验凭感觉重造。
 - 能通过检索/查源码确认的技术事实，直接查证，不要反问用户。
 - **禁止凭推理硬造 ComfyUI 方案**：优先查证 Reddit / GitHub / Civitai / ComfyUI 官方模板等经社区长期验证的成熟方案，排除引流/卖课营销号。
 - 严禁向用户推荐付费/抢先体验（Early Access）模型（注意 Civitai 匿名 API 会隐藏抢先状态）。

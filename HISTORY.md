@@ -39,3 +39,8 @@
     - 决赛（霓虹高架桥经典甲 + 夕阳车厢叠 `Lumen 0.85`）：**`purple_sister_krea2_v1.safetensors`（1020 步）** 线条与发梢过渡最紧致稳健，选为冠军；叠强 `Lumen 0.85` 时 `0.80` 角色权重易让瞳孔偏淡白紫，后续角色建议挂 **`1.0` + `Lumen 0.65～0.75`** 并显式写深蓝紫上虹膜。
     - **前端坑**：新版 `ComfyUI_frontend` 下 `Power Lora Loader` 的 `LiteGraph.ContextMenu` 固定截断在第 14 项（吞掉后排 10 个 LoRA，含 `purple_sister` / `tekito` / `yoneyama` / `z3zz4`），后端 API 24 个全在；改用 `ComfyUI-lyw-MA-Loader` 可完整显示并运行（默认隐藏 CLIP 列，需在节点 `设置` 中开启）。
   - **v2 眼部特写精修毕业定版**：在 `v1` 权重上通过 `--network_weights` 追加 6 张 `768` 桶大头眼部特写（3 官方 + 2 无发饰 Qwen + 1 夕阳 Qwen，共 23 图，`lr=5e-5` 短训 368 步）产出 **`purple_sister_krea2_v2.safetensors`**。实测无画风咖啡窗零发饰/白甲串味、夕阳车厢（`1.0 + Lumen 0.65`）眼神明显更通透干净；`⏻` 顶部 1px 白竖杠在强逆光柔光下仍易融于高光，定版收工（超近景特写按需用 `Qwen 2.1 Edit` 补眼珠）。
+
+## 2026-12-29 — `v2` 多核出图与 `MOSS → Krea 2` 接力踩坑复盘
+- **大头短肩比例坑**：`MOSS → Krea 2` 雨夜初版误写 `petite` + `oversized jacket` 且缺景别拉远，画成 4.5～5 头身大头短肩；改成明确中远景 + 轻盈修长比例描述（及 `MOSS` 负向 `big head, chibi, squat proportions`）后身材恢复正常。
+- **提示词用力过猛与站桩构图复盘**：① `MOSS` 不认识 `purple_sister_krea2_v2`，`denoise 0.40` + `AURORAL 1.10` 拉低了像度，挂自训角色 LoRA 优先纯 `Krea 2` 二采直出；② 过度微操发丝/扣子/画材/死板色值（并把 `kazutake` 压到 `0.60` 冲灰光影）反而憋死模型灵气——**长提示词应聚焦氛围、光影关系、故事瞬间与通透介质，而非像素级死命令**；③ 警惕反复套用“漂亮背景 + 人站中间看镜头”的站桩公式，动笔前必先定**镜头机位 + 正在发生的动作/故事**，画面不设写实/非写实死禁令，并保留克制多核 LoRA（叠加核 `CLIP=0`）发挥空间。
+- **角色档案与 `Qwen 2.1 Edit` 补眼实测**：新增 [characters/purple_sister.md](characters/purple_sister.md) 固化官方匀称中丰身材分寸（防棉裙/`petite` 压平）；实测 **克制五核（`v2 1.00 + Lumen 0.55 + AURORAL 0.45 + z3zz4 0.30 + Rella 0.25 + Neon 0.25`，叠加核 `CLIP=0`）** 靠窗教室出图封神；实测 `Qwen 2.1 Edit` 双图补 `⏻` 瞳纹效果自然无恐怖谷，但 `resolution=1536` 会压缩 `2616×1472` 并轻微重绘全图（真要用时开 `resolution=2048`，日常仍以纯 `Krea 2` 直出为主，不搞繁琐手工合成链）。
