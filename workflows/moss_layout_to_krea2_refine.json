@@ -553,7 +553,7 @@
         },
         {
           "on": false,
-          "lora": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors",
+          "lora": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3.safetensors",
           "strength": 1.15,
           "strengthTwo": 0
         },

@@ -198,7 +198,7 @@
         },
         {
           "on": false,
-          "lora": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors",
+          "lora": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3.safetensors",
           "strength": 1.15,
           "strengthTwo": 0
         },
@@ -658,7 +658,7 @@
       "properties": {},
       "title": "使用说明（拖入即用）",
       "widgets_values": [
-        "1. 默认已开启 **Krea2_Lumen (0.80)** + **euler/simple** + **二阶段 bicubic 1.75× 精修**（一采 1.2 MP → 成品准 2.5K）。\n2. 若 Power Lora Loader 第 1 行 `Krea2_Lumen.safetensors` 显示红色，点下拉选你云盘里真实的 Lumen 文件名即可。\n3. 切换配方：直接在面板勾选 `AURORAL-1.1`+`Krea2Rella`、`Krea_2_in_real`+`masterpieces` 等（`AURORAL-1.1` 单用建议改 Node 属性 `Show Strengths = Separate Model & Clip` 让 clip=0）。"
+        "1. 默认已开启 **Krea2_Lumen (0.80)** + **euler/simple** + **二阶段 bicubic 1.75× 精修**（一采 1.2 MP → 成品准 2.5K）。\n2. 若 Power Lora Loader 第 1 行 `Krea2_Lumen.safetensors` 显示红色，点下拉选你云盘里真实的 Lumen 文件名即可。\n3. 切换配方：直接在面板勾选 `AURORAL-1.3`+`Krea2Rella`、`Krea_2_in_real`+`masterpieces` 等（`AURORAL-1.3` 单用建议改 Node 属性 `Show Strengths = Separate Model & Clip` 让 clip=0）。"
       ]
     }
   ],

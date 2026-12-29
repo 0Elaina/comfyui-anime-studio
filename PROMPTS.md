@@ -15,27 +15,42 @@
 
 ---
 
-## 二、Krea 2 LoRA 实测坐标（`Power Lora Loader` 面板一键切换）
+## 二、Krea 2 LoRA 真实规格与实测坐标
 
-| LoRA 组合 | 推荐权重 / 触发词 | 实测画风评价 |
+> **核验结论（2026-12-29 文件头全量扫描）**：云盘全部 28 个 `.safetensors` 均为 **`te_keys = 0`（纯 DiT 权重，无 Text Encoder 权重）**。**不设死 LoRA 数量上限**——按画面目标参考社区与作者实测用法灵活搭配：画风核与单角色核互补，双角色同框避免直接平叠（可改用区域节点如 `Krea2-Multi-Character-Lora-Node-w-bounding-box`）；`Turbo` 上权重过重时下调风格核至 `0.5～0.7`，也可尝试分步调度（前几步画风定构图光影、后几步角色保脸）。
+
+### 2.1 云盘现役 LoRA 文件头规格速查
+
+| 文件名（简） | 训练器 / 结构 | `dim / alpha` | 已知触发词 / 标注语境 | 官方推荐权重 |
+| :--- | :--- | :--- | :--- | :--- |
+| `Krea2_Lumen` | `ai-toolkit` (`512`) | `32 / 默认` | 无触发词；自然语言写清光源与一亮一暗对比 | 单 `1.0` / 叠 `0.6～0.8` |
+| `AURORAL-1.3`（极光旧梦） | `wangyunf/AURORAL-Nostalgia-v1.3` | `128 / 默认` | 无触发词；修复服饰与阴阳脸，`euler/simple` | 单 `1.0～1.5` |
+| `Krea2Rella_c1-st8000` | 魔搭 `shijingyuan0186/Krea2Rella` (`528`) | `32 / 默认` | `DiffSynth-Studio` 基于 `Krea-2-Turbo`，`69` 图 / `8000` 步，无头内 `trigger_word` | `0.7～1.0`（叠用可降） |
+| `tekito_midori_k2_c1-st6000` | 魔搭 `storyaura/tekito_midori_k2` (`528`) | `32 / 默认` | `6000` 步，无头内 `trigger_word`（常用 `@tekito_midori`） | `0.7～1.0` |
+| `z3zz4-k2-5_c1-st6000` | 魔搭 `storyaura/z3zz4-k2-5` (`528`) | `32 / 默认` | `6000` 步，无头内 `trigger_word`（常用 `@z3zz4`） | `0.6～0.9` |
+| `coria001` | `fizgig.krea2` (`792`) | `16 / 16` | 文件头样本为 **Danbooru tag**（`1girl,solo,...`） | `0.6～0.8` |
+| `yoneyama-mai-epoch-10` | `ai-toolkit` (`512`) | `32 / 32` | `yoneyama mai`；英文自然语言长句 | `0.5～1.0` |
+| `NeonCrystalArt` | 魔搭 `zhouwenbin1994/Krea2_AnimeColor_NeonCrystalArt` (`528`) | `32 / 默认` | **`trigger_word: 'jingti'`**（`10000` 步，霓虹/水晶透光/星芒折射） | `0.7～1.0`（叠时低权重） |
+| `kazutake-hazano_k2_v1` | `lycoris.kohya` (`792`) | `32 / 32` | `4x0style`（偏水彩轻小说感） | `0.85` |
+| `NIJISIS_krea2_V_2` | `ai-toolkit` (`512`) | `64 / 32` | `NijiSIS`（偏 2.5D 奇幻页游厚涂） | `0.80` |
+| `BArtstyle-KREA2-V2-1024` | `networks.lora_krea2` | `64 / 64` | `blue archive game cg style` | 待测 |
+| `Strinova_All_in_One` | `fizgig.krea2` (`792`) | `128 / 128` | 自然语言 + 裸英文名（24 人混包，不降权重） | `1.00` |
+| `elaina_v1` | `ai-toolkit` (`512`) | `32 / 默认` | `Elaina`（待实测） | `1.0` |
+
+### 2.2 可靠基线（其余组合待重新探索）
+
+| LoRA | 官方用法 / 推荐权重 | 说明 |
 | :--- | :--- | :--- |
-| **`Krea2_Lumen.safetensors`** | `0.80～0.95`（无触发词） | **实测通过**：开箱即用，**必须写清深阴影（deep shadows）+ 明确逆光/光源**才能出电影级光影；工作流默认名已从旧 `Lumen_Krea2_v1.0` 修正 |
-| **`AURORAL-1.1` + `Krea2Rella`** | `AURORAL 1.0～1.5`（**`clip=0`**）+ `Rella 0.40～0.50`（建议 `clip=0`，无触发词） | **实测通过**（Kaggle T4 `2616×1472`）：暖金逆光柔晕 + 冷白通透发丝；提示词含 `cel shading` 偏纯二次元、`matte skin` 降油光 |
-| **`克制五核`（`Lumen + AURORAL + z3zz4 + Rella + Neon`）** | `Lumen 0.55 + AURORAL 0.45 + z3zz4 0.30 + Rella 0.25 + Neon 0.25`（叠加核全 **`clip=0`**，`euler/simple`） | **实测封神**（`2616×1472`，叠 `purple_sister_krea2_v2 1.00`）：比 F4 六核更干净通透、不发糙，光影斑驳、织物发丝与空气感极强 |
-| **`AURORAL-1.1` + `tekito_midori`** | `AURORAL 1.00 + tekito_midori 0.30`（全 **`clip=0`**，`euler/simple`） | **实测封神**（`2616×1472`，叠 `purple_sister_krea2_v2 1.00`）：跨海白桥海天逆光、风感、衣服褶皱蓝白透光与通透肤色极惊艳，无炸星芒（注：原版发饰禁带 `mechanical` 词） |
-| `z3zz4 + coria001 + NeonCrystalArt`（无 `Lumen/AURORAL/Rella`） | `0.55 + 0.35 + 0.25`（叠加核全 `clip=0`） | ❌ **实测发灰偏平**：整体偏老式 galgame 平涂、无眼前一亮感 |
-| `NeonCrystalArt 0.80 + Krea2Rella 0.40`（含 `starburst / iridescent`） | `0.80 + 0.40`（全 `clip=0`） | ❌ **实测过曝炸星芒**：高权重 `Neon` + 星芒词把海面/天空贴满廉价大十字闪光，衣服泛白糊斑、眼瞳被洗淡；`Neon` 仅适合低权重辅助 |
-| **各 LoRA 官方推荐用法备忘**（不限制自由搭配，但按脾气给权重） | `NeonCrystalArt`：`0.7～1.0`（最优 `0.8`，需 `global illumination / starburst glints / iridescent / clean color gradients` 语境）；`Krea2Rella`：单 `0.6～0.8` / 叠 `0.4`（`CLIP=0`）；`AURORAL-1.1`：`1.0～1.5`（`CLIP=0`）；`yoneyama-mai`：`0.6～0.8`；`tekito_midori`：`0.7～1.0`；`z3zz4`：`0.6～0.9`；`coria001`：`0.6～0.8` | 查证自 Civitai / HF / 社区原帖；混叠时按目标主次给足主核权重，避免随便全撒 `0.2～0.3` 导致谁也起不来 |
-| `Krea_2_in_real`（混叠 `masterpieces-v51` / 单核 `0.90`） | `0.75 + 0.45` 或单核 `0.90`（`Kani2reR`） | ❌ **未达预期**：人物本体（脸型/五官/灵气）与精致度偏平，易出现倒影穿帮/手部问题或平光模板感 |
-| `kazutake-hazano_k2_v1` + `masterpieces-v51` | `0.85` + `0.45`（`masterpiece, very aesthetic, 4x0style`） | **纯正 2D 日系**，偏手绘水彩轻小说风，精致度仍逊 `Lumen` |
-| `NIJISIS_krea2_V_2` + `masterpieces-v51` | `0.80` + `0.60`（`masterpiece, very aesthetic, NijiSIS`） | **画质极高但偏 2.5D 奇幻页游厚涂**，不适合纯 2D 日系二次元 |
-| `F4 六核`（`Lumen + tekito_midori + z3zz4 + coria + yoneyama + Neon`） | 总权重 `2.22` + `er_sde` | ❌ **过拟合发糙**：碎笔触/硬草线让画面显脏（单核官方参考：`yoneyama 0.4～0.8`、`z3zz4 0.6～0.9`、`coria 0.6～0.8`、`NeonCrystalArt 0.7～1.0`，叠加时建议 `clip=0`） |
+| **`Krea2_Lumen.safetensors`** | 单挂 `0.80～1.00`（叠用 `0.60～0.80`，无触发词） | 写清光源位置与明暗对比即可出电影感 |
+| **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3)）；优势在于干净锐利的材质与干脆的明暗硬阴影（允许斑驳阴影自然落面）；双风格，按需写媒介词定落点，慎加平脸补光抹平层次 |
+
+> 其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）与混叠配方均按 2.1 文件头规格与作者用法重新探索，不再保留早先单次盲抽结论。
 
 ---
 
 ## 三、核心直用模板（Krea 2 均零否定词）
 
-### 1. Krea 2 · 电影感氛围壁纸（`16:9 / 1.20 MP → 2616×1472`，`Lumen` 或 `AURORAL+Rella`）
+### 1. Krea 2 · 电影感氛围壁纸（`16:9 / 1.20 MP → 2616×1472`，`Lumen` 或 `AURORAL-1.3`）
 ```text
 Wide cinematic anime illustration of a slender silver-haired girl seated beside the window of a vintage wooden train carriage during golden hour, reading an open hardcover book. Delicate fine lineart, soft translucent eyelashes, flowing pale hair with stray strands glowing in warm sunset sunlight. Outside the window, sunlit green hills blur softly with motion. Deep nostalgic shadows inside the carriage contrasted against luminous amber window light, rich painterly anime detail, calm poetic atmosphere, shallow depth of field.
 ```
@@ -70,15 +85,12 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 > **前提**：模型、接力顺序、LoRA、提示词结构各自独立，按当次想要的画面随时调整，不套固定模板。
 
-- **空间与主次**：先想清楚画面的视觉重心在哪、留白留给谁；复杂构图可以靠分区描述或坐标约束帮模型稳住布局，日常构图直接描述景别、视角与前后层次即可。
-- **常识逻辑自检**：写完词先过一遍现实合理性——道具是否真会出现在该场景、人物支撑点与肢体落位是否自洽，避免出低级穿帮。
-- **发散创作与新鲜切口**：先确定当次想表达的情绪、画面感与光影基调，再匹配构图与 LoRA；每轮反馈用于激发新方向而非层层收窄限制。构思枯竭或感觉平庸时，主动查阅 Pixivision、动画分镜或原作细节获取具体视觉切口，保持轻盈开放。
-- **人物融进场景（拒绝“背景+站桩摆拍”）**：动笔前先想清两件事——**① 镜头机位从哪拍 ② 此刻正在发生什么小故事**。让人物与周围物件、光影和环境产生真实的物理互动与动势，而非铺个漂亮背景让人站中间看镜头。
-- **头身比与气色**：写清景别与自然头身比，交代健康肤色与清晰瞳仁高光；服装版型自由选择。
-- **长提示词用对地方（不微操死规则）**：长文应用来描绘**情绪氛围、故事瞬间、动作与环境的呼吸互动、主光暗部、透光层次与情绪留白**，而不是锁死每一根碎发、每一颗扣子、画材材质和死板色值（微操越细越憋死模型与多核 LoRA 的灵气）。
-- **克制宏大与发光堆料（防强 AI 感）**：默认优先**克制、自然、有生活实感**的日常与中近景叙事，避免动辄堆砌悬浮光效、夸张尘埃光柱、宏大史诗背景等虚浮元素；史诗/奇幻宏大场面仅作为明确提出的特殊需求按需使用。
-- **画面协调优先（不设死禁令）**：无论偏手绘 2D 还是通透电影光影，关键是**人物与背景的光影、色温与空气感融为一体**，避免“动漫贴照片”的割裂感与低质油腻页游感。
-- **按通道特性分工**：不同模型和采样阶段的脾气不同——有的擅长老老实实执行构图与文字，有的擅长拉高氛围与二次元美学；接力顺序谁先谁后、长文还是短词、单核还是克制多核（叠加核 `CLIP=0`），都按当次目标灵活搭配。**挂自训角色 LoRA 时默认优先纯 `Krea 2` 二采直出**（脸最像、速度最快）；仅在超复杂分区布局或强文字排版时再开 `MOSS → Krea 2`。
+- **空间与主次**：先想清楚视觉重心与留白；复杂构图可用分区描述稳住布局，日常构图直接交代景别、视角与前后层次。
+- **常识逻辑自检**：写完词过一遍现实合理性——道具、支撑点、接触关系与肢体落位自洽。
+- **风格词按 LoRA 类型给**：单一画风 LoRA 由权重本身决定画风，少塞冗余媒介修饰；双风格光影 LoRA 则按需要明确媒介方向与光影质感。
+- **发散与动势**：从情绪、光影与小故事切入，让人物与环境产生自然互动与镜头感；缺乏切口时查阅插画社区、动画分镜或原作细节。
+- **交代清楚、留白给模型**：重点写清画面、情绪、光线与核心锚点，其余自然交给模型与所选 LoRA 发挥。
+- **按通道特性分工**：长短词、单核或多核、是否接力均按当次目标灵活搭配；挂 Krea 2 角色 LoRA 时默认优先纯 `Krea 2` 二采直出，超复杂分区布局或强文字排版再开 `MOSS → Krea 2`。
 
 ---
 
@@ -96,17 +108,21 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 ---
 
-## 六、角色写法要点与自训角色 LoRA 配方
+## 六、角色写法要点与角色 LoRA 配方
 
 - **角色写法**：**官方角色名 + 作品名仅作增强项，角色本身的正常外貌描述不可省略**（`Krea 2 Turbo` `CFG 1.0` 正向禁写 `no xxx`）。
-- **造型与发饰**：服装、发型与发饰随画面自由搭配；复杂易崩的原版发饰直接省去或换用简单小配件。
-- **颜色词触发坑（实测！）**：未训练 Text Encoder（`Qwen3-VL-4B`）的角色 LoRA，**只要触发词本身带颜色词（例如 `purple sister` 里的 `purple`），裸写触发词会被基础模型当成字面颜色指令直接染成深紫发/紫瞳**——**必须把真实发色与瞳色写回正向词**。
-- **角色 LoRA 权重建议**：`dim=32 / alpha=16` 训练出的 LoRA 等效缩放为 `0.5×`，验证无过拟合后**单跑 `0.85～1.0`、叠强画风时建议角色挂 `1.0` 并略降 `Lumen`（`0.65～0.75`）**；逆光强光影场景把瞳色写实成 `dark deep blue-violet upper irises fading to bright ice cyan with glowing power-symbol pupils`，防止强柔光把眼珠洗成淡白紫。
-- **自训角色专属档案（按角色独立建档，避免混写）**：
-  - **[Purple Sister 档案](characters/purple_sister.md)**：`purple_sister_krea2_v2.safetensors`（`447.6 MB`）、官方匀称中丰身材分寸、可变造型原则、字面色词染紫坑、已实测五核/双核/单核权重与常用词块。
+- **颜色词触发前提**：仅当角色 LoRA 未训练 Text Encoder（`Qwen3-VL-4B`）且触发词本身带颜色词时，必须显式写回真实发色与瞳色，避免被底模当成字面颜色指令。
+- **已入盘第三方 Krea 2 角色 LoRA**：
+  - **`Strinova_All_in_One.safetensors`**（《卡拉彼丘》24 人整合包，[`civitai 3039921`](https://civitai.com/models/3039921/strinova-all-in-onekrea2)，`fizgig.krea2 / dim=128 / alpha=128 / te_keys=0`，`bf16 / 938.62 MB`，免费非抢先）：香奈美设定见 [characters/kanami.md](characters/kanami.md)，用 **`ComfyUI-lyw-MA-Loader`** 加载。
+  - **`elaina_v1.safetensors`**（《魔女之旅》伊蕾娜，[`civitai 2994300`](https://civitai.com/models/2994300/krea2elaina-majo-no-tabitabi?modelVersionId=3395764)，`ai-toolkit / dim=32 / alpha=32 / te_keys=0`，`bf16 / 228.59 MB`，免费非抢先，**待实测**）：真实触发词 **`Elaina`**，推荐权重 **`1.0`**（原页触发词含拼写 `classical custome`，换装时仅留 `Elaina` + 正常外貌描写即可）。
+- **文件头 `te_keys` 事实**：云盘全部 28 个 `.safetensors` 均为 `te_keys = 0`（无 Text Encoder 权重），实际加载时重点调 `strength_model`。
+- **角色档案索引（按角色独立建档，避免混写）**：
+  - **[Kanami / 香奈美档案](characters/kanami.md)**（已按官方设定图核实）
+  - **[Nepgear 档案](characters/nepgear.md)**（定版 **`nepgear_krea2_v2.safetensors`**，单挂 `1.00` 已验收：纯裸发、经典 D-pad、贝雷帽、半扎高马尾脑后丝带均无幽灵发卡残留）
+  - **[Purple Sister 档案](characters/purple_sister.md)**（已搁置归档）
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
 
 ### 下一步
-1. 清理云盘 `MyDrive/ComfyUI_Data/models/loras/` 中旧中间档（仅留 **`purple_sister_krea2_v2.safetensors`**，删掉 `v1*` 与 `v2-0000*` 可省 ~3 GB）。
-2. 用 `purple_sister_krea2_v2.safetensors`（`1.0` + `Lumen 0.65～0.75` 或 `AURORAL+Rella`）多场景出图，满意成品走 [anime_upscale_4k.json](workflows/anime_upscale_4k.json)。
+1. 实测已上传的 `elaina_v1.safetensors`（`Elaina 1.0`），并摸索 `nepgear_krea2_v2` 叠加 `Krea2_Lumen` / `AURORAL-1.3` 等画风 LoRA 的推荐配比。
+2. 按社区/作者用法重新探索其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）的单挂与混叠效果。
 3. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。
