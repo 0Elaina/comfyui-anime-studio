@@ -35,7 +35,9 @@
 | `NIJISIS_krea2_V_2` | `ai-toolkit` (`512`) | `64 / 32` | `NijiSIS`（偏 2.5D 奇幻页游厚涂） | `0.80` |
 | `BArtstyle-KREA2-V2-1024` | `networks.lora_krea2` | `64 / 64` | `blue archive game cg style` | 待测 |
 | `Strinova_All_in_One` | `fizgig.krea2` (`792`) | `128 / 128` | 自然语言 + 裸英文名（24 人混包，不降权重） | `1.00` |
-| `elaina_v1` | `ai-toolkit` (`512`) | `32 / 默认` | `Elaina`（待实测） | `1.0` |
+| `elaina_v1` | `ai-toolkit` (`512`) | `32 / 32` | `Elaina`（已实测：叠画风核光影融合正常） | `1.0` |
+| `Krea2Void_c1-st8000` | `RunningHubAI` 公开镜像 | 待核 | 无头内 `trigger_word`（`235 MB` 免费无门禁，[HF](https://huggingface.co/RunningHubAI/rh-krea2-void-style-lora)） | `0.60`（待单独深测） |
+| `krea2_wlop_v1_000006000` | `RunningHubAI` 公开镜像 | 待核 | 无触发词，水彩幻想油画风格（`229 MB` 免费无门禁，[HF](https://huggingface.co/RunningHubAI/rh-krea2-wlop-lora)） | `0.45`（待单独深测） |
 
 ### 2.2 可靠基线（其余组合待重新探索）
 
@@ -94,7 +96,7 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 ## 五、B 站核心参考库（已去追踪参数，源自实访抓页）
 
-> 一手原文与参数本地存档：[references/bilibili_prompts.md](references/bilibili_prompts.md)（已入库 `BV1unC1zBEtd`、`BV1ByUYzwEK9`、`BV15FSGzvEth`）。
+> 一手原文与参数本地存档：[references/bilibili_prompts.md](references/bilibili_prompts.md)（已抓取 `BV1unC1zBEtd`、`BV1ByUYzwEK9`、`BV15FSGzvEth`；已部分抓取 `BV1ujUkzGEaG`、`BV1FLmZzNEhg`）。
 
 | BV 号 | 标题 / UP 主 | 关键配方与工作流要点 |
 | :--- | :--- | :--- |
@@ -114,15 +116,15 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 - **颜色词触发前提**：仅当角色 LoRA 未训练 Text Encoder（`Qwen3-VL-4B`）且触发词本身带颜色词时，必须显式写回真实发色与瞳色，避免被底模当成字面颜色指令。
 - **已入盘第三方 Krea 2 角色 LoRA**：
   - **`Strinova_All_in_One.safetensors`**（《卡拉彼丘》24 人整合包，[`civitai 3039921`](https://civitai.com/models/3039921/strinova-all-in-onekrea2)，`fizgig.krea2 / dim=128 / alpha=128 / te_keys=0`，`bf16 / 938.62 MB`，免费非抢先）：香奈美设定见 [characters/kanami.md](characters/kanami.md)，用 **`ComfyUI-lyw-MA-Loader`** 加载。
-  - **`elaina_v1.safetensors`**（《魔女之旅》伊蕾娜，[`civitai 2994300`](https://civitai.com/models/2994300/krea2elaina-majo-no-tabitabi?modelVersionId=3395764)，`ai-toolkit / dim=32 / alpha=32 / te_keys=0`，`bf16 / 228.59 MB`，免费非抢先，**待实测**）：真实触发词 **`Elaina`**，推荐权重 **`1.0`**（原页触发词含拼写 `classical custome`，换装时仅留 `Elaina` + 正常外貌描写即可）。
+  - **`elaina_v1.safetensors`**（《魔女之旅》伊蕾娜，[`civitai 2994300`](https://civitai.com/models/2994300/krea2elaina-majo-no-tabitabi?modelVersionId=3395764)，`ai-toolkit / dim=32 / alpha=32 / te_keys=0`，`bf16 / 228.59 MB`，免费非抢先，**已实测**）：真实触发词 **`Elaina`**，推荐权重 **`1.0`**（原页触发词含拼写 `classical custome`，换装时仅留 `Elaina` + 正常外貌描写即可）；同提示词四组对照下（叠 `AURORAL-1.1 + tekito_midori`）光影自然融合、无爆白与彩虹炫光。
 - **文件头 `te_keys` 事实**：云盘全部 28 个 `.safetensors` 均为 `te_keys = 0`（无 Text Encoder 权重），实际加载时重点调 `strength_model`。
 - **角色档案索引（按角色独立建档，避免混写）**：
   - **[Kanami / 香奈美档案](characters/kanami.md)**（已按官方设定图核实）
-  - **[Nepgear 档案](characters/nepgear.md)**（定版 **`nepgear_krea2_v2.safetensors`**，单挂 `1.00` 已验收：纯裸发、经典 D-pad、贝雷帽、半扎高马尾脑后丝带均无幽灵发卡残留）
-  - **[Purple Sister 档案](characters/purple_sister.md)**（已搁置归档）
+  - **[Nepgear 档案](characters/nepgear.md)**（定版 **`nepgear_krea2_v2.safetensors`**，单挂 `1.00` 已验收；因叠画风 LoRA 易爆白炫光与光影割裂，当前建议不带画风 LoRA 靠强提示词直出）
+  - **[Purple Sister 档案](characters/purple_sister.md)**（避开中近景及人物画面占比过大的构图，防比例失调）
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
 
 ### 下一步
-1. 实测已上传的 `elaina_v1.safetensors`（`Elaina 1.0`），并继续验证 `nepgear_krea2_v2` 的极简画册构图与 `Krea2Rella` / `tekito_midori` / `z3zz4` 等混叠配比（进度见 [characters/nepgear.md](characters/nepgear.md)）。
-2. 按需补抓 [references/bilibili_prompts.md](references/bilibili_prompts.md) 中其余 4 条待抓 B 站视频，并按一手资料继续探索其余画风 LoRA。
+1. `nepgear_krea2_v2` 后续优先不挂画风 LoRA、靠详尽正向提示词直出精致插画；`elaina_v1` 已确认可正常叠画风核出图，可继续按需扩充题材。
+2. 按需补抓 [references/bilibili_prompts.md](references/bilibili_prompts.md) 中其余待抓/部分抓取的 B 站视频。
 3. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。

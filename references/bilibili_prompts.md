@@ -2,7 +2,7 @@
 
 > 抓取日期：`2026-12-30`（经浏览器实际访问页面提取简介、置顶/高赞评论与采样关键帧原文）。未捕获的中间页不作补写。
 >
-> **状态**：已抓取 `BV1unC1zBEtd`、`BV1ByUYzwEK9`、`BV15FSGzvEth`；**待抓取**：`BV1ujUkzGEaG`、`BV1FLmZzNEhg`、`BV1mMxY6TEnH`、`BV1YXs26SEVd`。
+> **状态**：已抓取 `BV1unC1zBEtd`、`BV1ByUYzwEK9`、`BV15FSGzvEth`；已部分抓取（未登录受限于 `360P` 与登录弹窗，仅含简介/前 2 条评论/可读前段帧）`BV1ujUkzGEaG`、`BV1FLmZzNEhg`；**待抓取**：`BV1mMxY6TEnH`、`BV1YXs26SEVd`。
 
 ---
 
@@ -120,3 +120,43 @@ Keep exactly one Aemeath, preserve her recognizable face, pink hair and star acc
    - `文字 02 [-272, -896, 112, -96]`：`ABYSSAL` / `REQUIEM`
    - `文字 03 [144, -880, 272, -112]`：`HATSUNE MIKU • DEEP SEA PHILHARMONIC 39` / `AQUATIC CATHEDRAL SYMPHONY EDITION`
    - `文字 04 [400, -880, 480, -416]`：`初音ミク・深海交響曲`
+
+---
+
+## 四、`BV1ujUkzGEaG` — 汐光与星汐（部分抓取）
+
+- **标题**：`12G显存12步直出1080p！Krea 2怎么炼出惊艳二次元美图？耗时一下午LoRA配方全公开+壁纸大赏`（`2026-12-22`，`04:53`）
+- **链接**：https://www.bilibili.com/video/BV1ujUkzGEaG/
+- **抓取限制**：未登录触发 B 站登录弹窗，仅能看到简介、前 2 条评论与 `360P` 前约 1 分钟画面（`01:44` / `02:15` 之后配方卡未读到，未见原文提示词）。
+- **简介实测参数（12G 显存、零 ESRGAN 放大）**：
+  - 底模：`krea2_turbo_fp8_scaled.safetensors`
+  - 分辨率：`1920 × 1088` 原生直出
+  - 步数 / CFG / 采样器：`12 steps · CFG 1.0 · er_sde + simple`
+- **F4 六核配方（简介原文）**：
+  - `Krea2_Lumen.safetensors : 0.70`（Bag3l Labo，无触发词）
+  - `tekito_midori_k2_c1-st6000.safetensors : 0.42`
+  - `z3zz4-k2-5_c1-st6000.safetensors : 0.38`
+  - `coria_krea2.safetensors : 0.28`
+  - `Yoneyama_Mai_Krea2.safetensors : 0.22`
+  - `Krea2_AnimeColor_NeonCrystalArt.safetensors : 0.22`
+- **F1 四核配方（简介原文）**：
+  - `Krea2_Lumen.safetensors : 0.75`
+  - `tekito_midori_k2_c1-st6000.safetensors : 0.40`
+  - `z3zz4-k2-5_c1-st6000.safetensors : 0.35`
+  - `Krea2_AnimeColor_NeonCrystalArt.safetensors : 0.28`
+- **简介与置顶评论要点**：
+  - `Krea2_Lumen` 不吃素净词，需写彩绘玻璃、蕾丝薄纱、水晶折射、丁达尔逆光、水光等透光材质词。
+  - `Turbo CFG 1.0` 正向禁写 `no xxx / zero xxx`（作者踩坑：写 `no halo` 反噬出光环）。
+  - 作者回复热评：`说实话确实有点轮椅，画什么角色只要不是太复杂都很漂亮，虽然可能没有复杂构图就是了`。
+
+---
+
+## 五、`BV1FLmZzNEhg` — 库不空_（部分抓取）
+
+- **标题**：`Krea2配方大合集来啦！！`（`2026-12-17`，`01:17`）
+- **链接**：https://www.bilibili.com/video/BV1FLmZzNEhg/
+- **抓取限制**：未登录即触发 `登录立享高清画质` 弹窗，仅可见简介、前 2 条评论及小窗缩略帧（权重数值、其余卡片与提示词不可读；简介指向外部夸克网盘未访问）。
+- **简介要点**：原图带元数据存于简介夸克网盘，照抄 LoRA 组合/权重/触发词/采样参数复现。
+- **缩略帧部分可读卡片（`厚涂氛围`）**：
+  - 可见 LoRA 名：`k2-void`、`n87_lora_v1`、`velnart_fantasy`、`rosen_trial_v1`、`Krea_2_in_real`、`starshadowmagician`（数值因分辨率不可读）
+  - 可见参数：`krea2_turbo_fp8`、`er_sde + simple`、`CFG 1.0 / Rescale 1.0`、`1024 x 1536`
