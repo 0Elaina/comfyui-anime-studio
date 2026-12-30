@@ -42,7 +42,7 @@
 | LoRA | 官方用法 / 推荐权重 | 说明 |
 | :--- | :--- | :--- |
 | **`Krea2_Lumen.safetensors`** | 单挂 `0.80～1.00`（叠用 `0.60～0.80`，无触发词） | 写清光源位置与明暗对比即可出电影感 |
-| **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3)）；优势在于干净锐利的材质与干脆的明暗硬阴影（允许斑驳阴影自然落面）；双风格，按需写媒介词定落点，慎加平脸补光抹平层次 |
+| **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3) · [本地摘录](references/auroral_v1.3.md)）；优势在于干净锐利的材质与干脆的明暗硬阴影（允许斑驳阴影自然落面）；双风格，按需写媒介词定落点，慎加平脸补光抹平层次 |
 
 > 其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）与混叠配方均按 2.1 文件头规格与作者用法重新探索，不再保留早先单次盲抽结论。
 
@@ -85,16 +85,16 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 > **前提**：模型、接力顺序、LoRA、提示词结构各自独立，按当次想要的画面随时调整，不套固定模板。
 
-- **空间与主次**：先想清楚视觉重心与留白；复杂构图可用分区描述稳住布局，日常构图直接交代景别、视角与前后层次。
-- **常识逻辑自检**：写完词过一遍现实合理性——道具、支撑点、接触关系与肢体落位自洽。
-- **风格词按 LoRA 类型给**：单一画风 LoRA 由权重本身决定画风，少塞冗余媒介修饰；双风格光影 LoRA 则按需要明确媒介方向与光影质感。
-- **发散与动势**：从情绪、光影与小故事切入，让人物与环境产生自然互动与镜头感；缺乏切口时查阅插画社区、动画分镜或原作细节。
-- **交代清楚、留白给模型**：重点写清画面、情绪、光线与核心锚点，其余自然交给模型与所选 LoRA 发挥。
-- **按通道特性分工**：长短词、单核或多核、是否接力均按当次目标灵活搭配；挂 Krea 2 角色 LoRA 时默认优先纯 `Krea 2` 二采直出，超复杂分区布局或强文字排版再开 `MOSS → Krea 2`。
+- **直接学成熟写法**：优先参照 `references/` 与第三节实测模板的构图、留白、光影与笔触，少自己硬套限制或堆浮夸特效。
+- **常识逻辑自检**：写完词过一遍景别可见性、支撑与接触关系、手部动作、光源投影及角色朝向是否自洽。
+- **风格词按 LoRA 类型给**：单一画风 LoRA 少塞冗余媒介修饰；双风格光影 LoRA 按需写清媒介方向与光影质感。
+- **按通道特性分工**：挂 Krea 2 角色 LoRA 优先纯 `Krea 2` 二采直出；超复杂分区布局或强文字排版再开 `MOSS → Krea 2`。
 
 ---
 
 ## 五、B 站核心参考库（已去追踪参数，源自实访抓页）
+
+> 一手原文与参数本地存档：[references/bilibili_prompts.md](references/bilibili_prompts.md)（已入库 `BV1unC1zBEtd`、`BV1ByUYzwEK9`、`BV15FSGzvEth`）。
 
 | BV 号 | 标题 / UP 主 | 关键配方与工作流要点 |
 | :--- | :--- | :--- |
@@ -123,6 +123,6 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 - **看图验收**：Google Drive 网页预览为压缩缩略图，确认 `4K` 清晰度需下载原图查看。
 
 ### 下一步
-1. 实测已上传的 `elaina_v1.safetensors`（`Elaina 1.0`），并摸索 `nepgear_krea2_v2` 叠加 `Krea2_Lumen` / `AURORAL-1.3` 等画风 LoRA 的推荐配比。
-2. 按社区/作者用法重新探索其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）的单挂与混叠效果。
+1. 实测已上传的 `elaina_v1.safetensors`（`Elaina 1.0`），并继续验证 `nepgear_krea2_v2` 的极简画册构图与 `Krea2Rella` / `tekito_midori` / `z3zz4` 等混叠配比（进度见 [characters/nepgear.md](characters/nepgear.md)）。
+2. 按需补抓 [references/bilibili_prompts.md](references/bilibili_prompts.md) 中其余 4 条待抓 B 站视频，并按一手资料继续探索其余画风 LoRA。
 3. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。
