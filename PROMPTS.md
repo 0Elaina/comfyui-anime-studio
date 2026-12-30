@@ -17,7 +17,7 @@
 
 ## 二、Krea 2 LoRA 真实规格与实测坐标
 
-> **核验结论（2026-12-29 文件头全量扫描）**：云盘全部 28 个 `.safetensors` 均为 **`te_keys = 0`（纯 DiT 权重，无 Text Encoder 权重）**。**不设死 LoRA 数量上限**——按画面目标参考社区与作者实测用法灵活搭配：画风核与单角色核互补，双角色同框避免直接平叠（可改用区域节点如 `Krea2-Multi-Character-Lora-Node-w-bounding-box`）；`Turbo` 上权重过重时下调风格核至 `0.5～0.7`，也可尝试分步调度（前几步画风定构图光影、后几步角色保脸）。
+> **核验结论（2026-12-29 文件头全量扫描）**：云盘全部 28 个 `.safetensors` 均为 **`te_keys = 0`（纯 DiT 权重，无 Text Encoder 权重）**。**不设死 LoRA 数量上限**——按画面目标参考社区与作者实测用法灵活搭配：画风核与单角色核互补，双角色同框避免直接平叠（可改用区域节点如 `Krea2-Multi-Character-Lora-Node-w-bounding-box`）；`Turbo` 上权重过重时下调风格核至 `0.5～0.7`，也可尝试分步调度（前几步画风定构图光影、后几步角色保脸）。五款常用画风 LoRA 的官方原页一手摘录见 [references/krea2_style_loras.md](references/krea2_style_loras.md)（未实测组合标**待测**）。
 
 ### 2.1 云盘现役 LoRA 文件头规格速查
 
