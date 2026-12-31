@@ -87,10 +87,18 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 
 > **前提**：模型、接力顺序、LoRA、提示词结构各自独立，按当次想要的画面随时调整，不套固定模板。
 
-- **直接学成熟写法**：优先参照 `references/` 与第三节实测模板的构图、留白、光影与笔触，少自己硬套限制或堆浮夸特效。
+- **直接学成熟写法**：优先参照 `references/`（含 Krea 2 官方规范 [references/krea2_official_prompting.md](references/krea2_official_prompting.md)）与第三节实测模板的构图、留白、光影与笔触，少自己硬套限制或堆浮夸特效。
 - **常识逻辑自检**：写完词过一遍景别可见性、支撑与接触关系、手部动作、光源投影及角色朝向是否自洽。
 - **风格词按 LoRA 类型给**：单一画风 LoRA 少塞冗余媒介修饰；双风格光影 LoRA 按需写清媒介方向与光影质感。
 - **按通道特性分工**：挂 Krea 2 角色 LoRA 优先纯 `Krea 2` 二采直出；超复杂分区布局或强文字排版再开 `MOSS → Krea 2`。
+- **插画创作四要素**：
+  - **表达**：每张图先确定情绪、氛围或瞬间。
+  - **构图**：保持留白与焦点清晰，连续出图主动变化景别、视角与色温。
+  - **人物**：稳住外貌锚点，参考图只取所需维度；身材默认自然健康比例与中等胸型，眼睛明确睁开保留清晰瞳仁与高光。
+  - **服装与动作**：服装贴合主题气质且清晰入镜，动作受力与接触关系自洽。
+- **Krea 2 与工作流要点**：
+  - **`Krea2_Lumen`**：需提供具体的透光或反光环境材质以激活光影层次，保持官方自然语言连贯结构。
+  - **核查事实**：`Lumen` 叠 `tekito_midori + z3zz4` 易出斜向干刷噪点；`workflows/krea2_int8_f4_2stage.json` 一采节点 `9` 存盘默认为 `er_sde`；`MOSS → Krea 2` 低重绘幅度会弱化 `Lumen` 光影。
 
 ---
 
@@ -119,6 +127,7 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
   - **`elaina_v1.safetensors`**（《魔女之旅》伊蕾娜，[`civitai 2994300`](https://civitai.com/models/2994300/krea2elaina-majo-no-tabitabi?modelVersionId=3395764)，`ai-toolkit / dim=32 / alpha=32 / te_keys=0`，`bf16 / 228.59 MB`，免费非抢先，**已实测**）：真实触发词 **`Elaina`**，推荐权重 **`1.0`**（原页触发词含拼写 `classical custome`，换装时仅留 `Elaina` + 正常外貌描写即可）；同提示词四组对照下（叠 `AURORAL-1.1 + tekito_midori`）光影自然融合、无爆白与彩虹炫光。
 - **文件头 `te_keys` 事实**：云盘全部 28 个 `.safetensors` 均为 `te_keys = 0`（无 Text Encoder 权重），实际加载时重点调 `strength_model`。
 - **角色档案索引（按角色独立建档，避免混写）**：
+  - **[原创天蓝发少女档案](characters/oc_sky_blue.md)**（暂未定名，纯提示词 + `Krea2_Lumen 0.85` 单挂基线）
   - **[Kanami / 香奈美档案](characters/kanami.md)**（已按官方设定图核实）
   - **[Nepgear 档案](characters/nepgear.md)**（定版 **`nepgear_krea2_v2.safetensors`**，单挂 `1.00` 已验收；因叠画风 LoRA 易爆白炫光与光影割裂，当前建议不带画风 LoRA 靠强提示词直出）
   - **[Purple Sister 档案](characters/purple_sister.md)**（避开中近景及人物画面占比过大的构图，防比例失调）
