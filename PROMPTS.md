@@ -43,7 +43,7 @@
 
 | LoRA | 官方用法 / 推荐权重 | 说明 |
 | :--- | :--- | :--- |
-| **`Lumen_Krea2_v1.1.safetensors`** | 单挂 `0.80～1.00`（叠用 `0.60～0.80`，无触发词，**待测**） | 已由 `v1.0` 升至 `v1.1`（Civitai 原页遇安全验证未直读，新说明与权重待核）；写清光源位置与明暗对比即可出电影感 |
+| **`Lumen_Krea2_v1.1.safetensors`** | 单挂 `0.80～1.00` 或叠 `Krea2Rella 0.70 + Lumen 0.50`（无触发词） | 定位为**逆光高饱和二次元人像**（B 站贝果Official 发布页）；`Krea2Rella 0.70 + Lumen 0.50` 双核已实测出图较干净顺滑，Civitai 原页文件头与权重待核 |
 | **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3) · [本地摘录](references/auroral_v1.3.md)）；优势在于干净锐利的材质与干脆的明暗硬阴影（允许斑驳阴影自然落面）；双风格，按需写媒介词定落点，慎加平脸补光抹平层次 |
 
 > 其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）与混叠配方均按 2.1 文件头规格与作者用法重新探索，不再保留早先单次盲抽结论。
@@ -94,10 +94,10 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 - **插画创作四要素**：
   - **表达**：每张图先确定情绪、氛围或瞬间。
   - **构图**：保持留白与焦点清晰，画面人数、互动与景别随世界逻辑自然展开，连续出图主动拉开构图类型与色温变化。
-  - **人物**：稳住外貌锚点，参考图只取所需维度；身材默认自然健康比例与中等胸型，眼睛明确睁开保留清晰瞳仁与高光。
-  - **服装与动作**：服装贴合主题气质且清晰入镜，动作受力与接触关系自洽。
+  - **人物**：稳住外貌锚点，参考图只取所需维度；身材比例与气质随角色独立设定（保持匀称有魅力的二次元美少女完成度），眼睛明确睁开保留清晰瞳仁与高光。
+  - **服装与动作**：服装围绕角色主题做到统一、利落且富有吸引力，充分展现身形魅力，动作受力与接触关系自洽。
 - **Krea 2 与工作流要点**：
-  - **`Krea2_Lumen`**：按官方自然语言连贯写法交代画面与光源即可，不为迁就 LoRA 刻意造景或硬塞材质道具。
+  - **`Krea2_Lumen`**：`v1.1` 定位为逆光高饱和二次元人像，写清光源方向与明暗对比即可，不为迁就 LoRA 刻意造景或硬塞材质道具。
   - **核查事实**：`Lumen` 叠 `tekito_midori + z3zz4` 易出斜向干刷噪点；`workflows/krea2_int8_f4_2stage.json` 一采节点 `9` 已存盘为 `10 步 euler/simple`；`MOSS → Krea 2` 低重绘幅度会弱化 `Lumen` 光影。
 
 ---
@@ -127,7 +127,7 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
   - **`elaina_v1.safetensors`**（《魔女之旅》伊蕾娜，[`civitai 2994300`](https://civitai.com/models/2994300/krea2elaina-majo-no-tabitabi?modelVersionId=3395764)，`ai-toolkit / dim=32 / alpha=32 / te_keys=0`，`bf16 / 228.59 MB`，免费非抢先，**已实测**）：真实触发词 **`Elaina`**，推荐权重 **`1.0`**（原页触发词含拼写 `classical custome`，换装时仅留 `Elaina` + 正常外貌描写即可）；同提示词四组对照下（叠 `AURORAL-1.1 + tekito_midori`）光影自然融合、无爆白与彩虹炫光。
 - **文件头 `te_keys` 事实**：云盘全部 28 个 `.safetensors` 均为 `te_keys = 0`（无 Text Encoder 权重），实际加载时重点调 `strength_model`。
 - **角色档案索引（按角色独立建档，避免混写）**：
-  - **[原创天蓝发少女档案](characters/oc_sky_blue.md)**（暂未定名，纯提示词 + `Lumen_Krea2_v1.1` `0.85` 单挂基线，待测）
+  - **[原创天蓝发少女档案](characters/oc_sky_blue.md)**（暂未定名，纯提示词 + `Krea2Rella 0.70 + Lumen_Krea2_v1.1 0.50` 已实测）
   - **[Kanami / 香奈美档案](characters/kanami.md)**（已按官方设定图核实）
   - **[Nepgear 档案](characters/nepgear.md)**（定版 **`nepgear_krea2_v2.safetensors`**，单挂 `1.00` 已验收；因叠画风 LoRA 易爆白炫光与光影割裂，当前建议不带画风 LoRA 靠强提示词直出）
   - **[Purple Sister 档案](characters/purple_sister.md)**（避开中近景及人物画面占比过大的构图，防比例失调）
