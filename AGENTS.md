@@ -32,7 +32,7 @@
 - **角色提示词规范**：
   - 用官方角色名增强识别，并写明真实发色、瞳色与外貌（未训 TE 且触发词含色词时必写回）。
   - 有现成优质免费角色 LoRA 优先使用；冷门无现成角色按需走 `Qwen 2.1 Edit` 或单角色自训。
-  - 原创角色与服装按各自气质独立设计，主题统一、剪裁利落，充分展现二次元美少女的身形魅力。
+  - 原创角色与服装按 [references/character_design_methodology.md](references/character_design_methodology.md)（主题乘法、剪影与负空间、70:25:5 配色比、疏密控制、反差与露肤节奏）从人物气质出发整体构思，主动发散呈现角色魅力与视觉记忆点。
 - **全流程**：二次元单图/壁纸/波普海报 + **角色立绘 → 透明底抠图 → 标准三视图 → 保脸换装 → 同角色视频关键帧**。
 
 ## 现役三引擎配置（全部免费公开）
@@ -41,8 +41,8 @@
    - 核心权重：`krea2_turbo_int8_convrot` + `qwen3vl_4b_fp8_scaled` + `qwen_image_vae`。
    - **LoRA 基线**（完整文件头规格见 `PROMPTS.md`）：
      - 搭配原则：**不设死数量上限**，按画面意图与作者/社区用法灵活选核与配比（`Turbo` 对高权重更敏感，双角色同框避免直接平叠）。
-     - 可靠基线：`Krea2Rella_c1-st8000` `0.70` + `Lumen_Krea2_v1.1` `0.50`（已实测）、`Lumen_Krea2_v1.1.safetensors` 单挂（`0.80～0.95`，原页待核）与 `AURORAL-1.3`（极光旧梦，`1.00`，`euler/simple`）；其余 LoRA 与混叠配方后续重新探索。
-   - *默认关闭备用*：`BArtstyle V2`（简洁平涂）、`krea2_style_reference`（仅在画白底全身时测过并丢失光晕，实际参考图用法尚未充分实测，体积仅 ~400 MB，按需开启）。
+     - 可靠基线：`Krea2Rella_c1-st8000` `0.70` + `Lumen_Krea2_v1.1` `0.50`（已实测）、`Krea2Rella_c1-st8000` `0.60` + `AURORAL-1.3` `0.90`（已实测，光影气质与前者相近）、`Lumen_Krea2_v1.1.safetensors` 单挂（`0.80～0.95`，原页待核）与 `AURORAL-1.3`（极光旧梦，`1.00`，`euler/simple`）；其余分组预设见工作流节点 `21`。
+   - *默认关闭备用*：`BArtstyle V2`（`0.85` + 触发词会强行 BA 化并生成光环，不宜作原创角色主力单核）、`krea2_style_reference`（仅在画白底全身时测过并丢失光晕，实际参考图用法尚未充分实测，体积仅 ~400 MB，按需开启）。
 2. **引擎二 · MOSS-Image SFT 满血版（高听话度 / 中英文波普海报，25 步、`CFG 2.5`、`SLG = False`）**
    - 权重：`moss_image_sft_bf16` + `qwen3.5_9b_int8_convrot` + `flux2-vae_small`。
 3. **引擎三 · Qwen Image 2.1 Turbo Edit 满血底模版（10 图参考：三视图 / 换装 / 关键帧 / 去背景）**

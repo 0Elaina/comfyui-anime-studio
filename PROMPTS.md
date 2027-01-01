@@ -33,7 +33,7 @@
 | `NeonCrystalArt` | 魔搭 `zhouwenbin1994/Krea2_AnimeColor_NeonCrystalArt` (`528`) | `32 / 默认` | **`trigger_word: 'jingti'`**（`10000` 步，霓虹/水晶透光/星芒折射） | `0.7～1.0`（叠时低权重） |
 | `kazutake-hazano_k2_v1` | `lycoris.kohya` (`792`) | `32 / 32` | `4x0style`（偏水彩轻小说感） | `0.85` |
 | `NIJISIS_krea2_V_2` | `ai-toolkit` (`512`) | `64 / 32` | `NijiSIS`（偏 2.5D 奇幻页游厚涂） | `0.80` |
-| `BArtstyle-KREA2-V2-1024` | `networks.lora_krea2` | `64 / 64` | `blue archive game cg style` | 待测 |
+| `BArtstyle-KREA2-V2-1024` | `networks.lora_krea2` | `64 / 64` | `blue archive game cg style` | 已实测：`0.85` + 触发词会生成光环并整体 BA 化，不宜作原创主力 |
 | `Strinova_All_in_One` | `fizgig.krea2` (`792`) | `128 / 128` | 自然语言 + 裸英文名（24 人混包，不降权重） | `1.00` |
 | `elaina_v1` | `ai-toolkit` (`512`) | `32 / 32` | `Elaina`（已实测：叠画风核光影融合正常） | `1.0` |
 | `Krea2Void_c1-st8000` | `RunningHubAI` 公开镜像 | 待核 | 无头内 `trigger_word`（`235 MB` 免费无门禁，[HF](https://huggingface.co/RunningHubAI/rh-krea2-void-style-lora)） | `0.60`（待单独深测） |
@@ -44,9 +44,13 @@
 | LoRA | 官方用法 / 推荐权重 | 说明 |
 | :--- | :--- | :--- |
 | **`Lumen_Krea2_v1.1.safetensors`** | 单挂 `0.80～1.00` 或叠 `Krea2Rella 0.70 + Lumen 0.50`（无触发词） | 定位为**逆光高饱和二次元人像**（B 站贝果Official 发布页）；`Krea2Rella 0.70 + Lumen 0.50` 双核已实测出图较干净顺滑，Civitai 原页文件头与权重待核 |
-| **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3) · [本地摘录](references/auroral_v1.3.md)）；优势在于干净锐利的材质与干脆的明暗硬阴影（允许斑驳阴影自然落面）；双风格，按需写媒介词定落点，慎加平脸补光抹平层次 |
+| **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50` 或叠 `Krea2Rella 0.60 + AURORAL-1.3 0.90`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3) · [本地摘录](references/auroral_v1.3.md)）；优势在于干净锐利的材质与干脆的明暗硬阴影；叠 `Krea2Rella` 已实测可用（光影气质与 `Rella+Lumen` 相近） |
 
-> 其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）与混叠配方均按 2.1 文件头规格与作者用法重新探索，不再保留早先单次盲抽结论。
+> **本轮多核实测结论（2027-01-01，以工作流节点 `21` 分组为准）**：
+> - `② 辞雪四核`（`z3zz4 + Rella + wlop + yoneyama-mai`）：`wlop + yoneyama-mai` 绘画感偏强，易将圆润少女脸拉尖显熟。
+> - `③ Void + tekito + z3zz4 + Lumen` 与 `④ F1 四核`（含 `tekito + z3zz4 + Lumen`）：白面、肌肤与玻璃易固定出现斜向干刷笔触，暂不作主力。
+> - `⑥ BArtstyle V2`（`0.85` + 触发词）：强制生成光环并整体 BA 化，仅留 `0.45` 低权重备用。
+> - 其余画风 LoRA（`kazutake` / `F4` 等）仍按 2.1 文件头规格与作者用法按需探索。
 
 ---
 
@@ -95,7 +99,7 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
   - **表达**：每张图先确定情绪、氛围或瞬间。
   - **构图**：保持留白与焦点清晰，画面人数、互动与景别随世界逻辑自然展开，连续出图主动拉开构图类型与色温变化。
   - **人物**：稳住外貌锚点，参考图只取所需维度；身材比例与气质随角色独立设定（保持匀称有魅力的二次元美少女完成度），眼睛明确睁开保留清晰瞳仁与高光。
-  - **服装与动作**：服装围绕角色主题做到统一、利落且富有吸引力，充分展现身形魅力，动作受力与接触关系自洽。
+  - **服装与动作**：按 [references/character_design_methodology.md](references/character_design_methodology.md) 从角色主题、剪影、70:25:5 配色、疏密与反差节奏整体推演，动作受力与接触关系自洽。
 - **Krea 2 与工作流要点**：
   - **`Krea2_Lumen`**：`v1.1` 定位为逆光高饱和二次元人像，写清光源方向与明暗对比即可，不为迁就 LoRA 刻意造景或硬塞材质道具。
   - **核查事实**：`Lumen` 叠 `tekito_midori + z3zz4` 易出斜向干刷噪点；`workflows/krea2_int8_f4_2stage.json` 一采节点 `9` 已存盘为 `10 步 euler/simple`；`MOSS → Krea 2` 低重绘幅度会弱化 `Lumen` 光影。
