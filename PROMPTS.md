@@ -23,7 +23,7 @@
 
 | 文件名（简） | 训练器 / 结构 | `dim / alpha` | 已知触发词 / 标注语境 | 官方推荐权重 |
 | :--- | :--- | :--- | :--- | :--- |
-| `Krea2_Lumen` | `ai-toolkit` (`512`) | `32 / 默认` | 无触发词；自然语言写清光源与一亮一暗对比 | 单 `1.0` / 叠 `0.6～0.8` |
+| `Lumen_Krea2_v1.1` | `ai-toolkit` (`512`)（`v1.0` 扫描） | `32 / 默认`（`v1.1` 待核） | 无触发词；自然语言写清光源与一亮一暗对比（`v1.1` 原页待核） | 单 `1.0` / 叠 `0.6～0.8`（待测） |
 | `AURORAL-1.3`（极光旧梦） | `wangyunf/AURORAL-Nostalgia-v1.3` | `128 / 默认` | 无触发词；修复服饰与阴阳脸，`euler/simple` | 单 `1.0～1.5` |
 | `Krea2Rella_c1-st8000` | 魔搭 `shijingyuan0186/Krea2Rella` (`528`) | `32 / 默认` | `DiffSynth-Studio` 基于 `Krea-2-Turbo`，`69` 图 / `8000` 步，无头内 `trigger_word` | `0.7～1.0`（叠用可降） |
 | `tekito_midori_k2_c1-st6000` | 魔搭 `storyaura/tekito_midori_k2` (`528`) | `32 / 默认` | `6000` 步，无头内 `trigger_word`（常用 `@tekito_midori`） | `0.7～1.0` |
@@ -43,7 +43,7 @@
 
 | LoRA | 官方用法 / 推荐权重 | 说明 |
 | :--- | :--- | :--- |
-| **`Krea2_Lumen.safetensors`** | 单挂 `0.80～1.00`（叠用 `0.60～0.80`，无触发词） | 写清光源位置与明暗对比即可出电影感 |
+| **`Lumen_Krea2_v1.1.safetensors`** | 单挂 `0.80～1.00`（叠用 `0.60～0.80`，无触发词，**待测**） | 已由 `v1.0` 升至 `v1.1`（Civitai 原页遇安全验证未直读，新说明与权重待核）；写清光源位置与明暗对比即可出电影感 |
 | **`AURORAL-1.3`（极光旧梦）** | 单挂 `1.00～1.50`（**`clip=0`**，`euler/simple`，无触发词） | 免费版（2026-12-23 开放，修复服饰与阴阳脸，画面更整洁干净：[GitHub Release](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3) · [本地摘录](references/auroral_v1.3.md)）；优势在于干净锐利的材质与干脆的明暗硬阴影（允许斑驳阴影自然落面）；双风格，按需写媒介词定落点，慎加平脸补光抹平层次 |
 
 > 其余画风 LoRA（`Krea2Rella` / `tekito_midori` / `z3zz4` / `coria001` / `yoneyama-mai` / `NeonCrystalArt` 等）与混叠配方均按 2.1 文件头规格与作者用法重新探索，不再保留早先单次盲抽结论。
@@ -88,17 +88,17 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 > **前提**：模型、接力顺序、LoRA、提示词结构各自独立，按当次想要的画面随时调整，不套固定模板。
 
 - **直接学成熟写法**：优先参照 `references/`（含 Krea 2 官方规范 [references/krea2_official_prompting.md](references/krea2_official_prompting.md)）与第三节实测模板的构图、留白、光影与笔触，少自己硬套限制或堆浮夸特效。
-- **常识逻辑自检**：写完词过一遍景别可见性、支撑与接触关系、手部动作、光源投影及角色朝向是否自洽。
+- **常识逻辑自检**：写完词核对机位与视线、支撑与手部动作、主光方向与遮挡后的明暗冷暖是否自洽。
 - **风格词按 LoRA 类型给**：单一画风 LoRA 少塞冗余媒介修饰；双风格光影 LoRA 按需写清媒介方向与光影质感。
 - **按通道特性分工**：挂 Krea 2 角色 LoRA 优先纯 `Krea 2` 二采直出；超复杂分区布局或强文字排版再开 `MOSS → Krea 2`。
 - **插画创作四要素**：
   - **表达**：每张图先确定情绪、氛围或瞬间。
-  - **构图**：保持留白与焦点清晰，连续出图主动变化景别、视角与色温。
+  - **构图**：保持留白与焦点清晰，画面人数、互动与景别随世界逻辑自然展开，连续出图主动拉开构图类型与色温变化。
   - **人物**：稳住外貌锚点，参考图只取所需维度；身材默认自然健康比例与中等胸型，眼睛明确睁开保留清晰瞳仁与高光。
   - **服装与动作**：服装贴合主题气质且清晰入镜，动作受力与接触关系自洽。
 - **Krea 2 与工作流要点**：
-  - **`Krea2_Lumen`**：需提供具体的透光或反光环境材质以激活光影层次，保持官方自然语言连贯结构。
-  - **核查事实**：`Lumen` 叠 `tekito_midori + z3zz4` 易出斜向干刷噪点；`workflows/krea2_int8_f4_2stage.json` 一采节点 `9` 存盘默认为 `er_sde`；`MOSS → Krea 2` 低重绘幅度会弱化 `Lumen` 光影。
+  - **`Krea2_Lumen`**：按官方自然语言连贯写法交代画面与光源即可，不为迁就 LoRA 刻意造景或硬塞材质道具。
+  - **核查事实**：`Lumen` 叠 `tekito_midori + z3zz4` 易出斜向干刷噪点；`workflows/krea2_int8_f4_2stage.json` 一采节点 `9` 已存盘为 `10 步 euler/simple`；`MOSS → Krea 2` 低重绘幅度会弱化 `Lumen` 光影。
 
 ---
 
@@ -127,7 +127,7 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
   - **`elaina_v1.safetensors`**（《魔女之旅》伊蕾娜，[`civitai 2994300`](https://civitai.com/models/2994300/krea2elaina-majo-no-tabitabi?modelVersionId=3395764)，`ai-toolkit / dim=32 / alpha=32 / te_keys=0`，`bf16 / 228.59 MB`，免费非抢先，**已实测**）：真实触发词 **`Elaina`**，推荐权重 **`1.0`**（原页触发词含拼写 `classical custome`，换装时仅留 `Elaina` + 正常外貌描写即可）；同提示词四组对照下（叠 `AURORAL-1.1 + tekito_midori`）光影自然融合、无爆白与彩虹炫光。
 - **文件头 `te_keys` 事实**：云盘全部 28 个 `.safetensors` 均为 `te_keys = 0`（无 Text Encoder 权重），实际加载时重点调 `strength_model`。
 - **角色档案索引（按角色独立建档，避免混写）**：
-  - **[原创天蓝发少女档案](characters/oc_sky_blue.md)**（暂未定名，纯提示词 + `Krea2_Lumen 0.85` 单挂基线）
+  - **[原创天蓝发少女档案](characters/oc_sky_blue.md)**（暂未定名，纯提示词 + `Lumen_Krea2_v1.1` `0.85` 单挂基线，待测）
   - **[Kanami / 香奈美档案](characters/kanami.md)**（已按官方设定图核实）
   - **[Nepgear 档案](characters/nepgear.md)**（定版 **`nepgear_krea2_v2.safetensors`**，单挂 `1.00` 已验收；因叠画风 LoRA 易爆白炫光与光影割裂，当前建议不带画风 LoRA 靠强提示词直出）
   - **[Purple Sister 档案](characters/purple_sister.md)**（避开中近景及人物画面占比过大的构图，防比例失调）
@@ -136,4 +136,4 @@ Cinematic Japanese anime film keyframe of the exact same girl from <image1>, fra
 ### 下一步
 1. `nepgear_krea2_v2` 后续优先不挂画风 LoRA、靠详尽正向提示词直出精致插画；`elaina_v1` 已确认可正常叠画风核出图，可继续按需扩充题材。
 2. 按需补抓 [references/bilibili_prompts.md](references/bilibili_prompts.md) 中其余待抓/部分抓取的 B 站视频。
-3. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对第 3 步日志里 `Krea2_Lumen.safetensors` 体积。
+3. 下次开机在 ComfyUI 保存一次 `anime_upscale_4k.json` 同步云盘，并核对 `Lumen_Krea2_v1.1.safetensors` 的文件头与体积。
